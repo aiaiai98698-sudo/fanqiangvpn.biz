@@ -1,0 +1,13 @@
+keyword,canonical_url,page_type,anti_cannibalization_note
+翻墙VPN,/vpn/,pillar,VPN总入口唯一规范URL
+VPN推荐,/vpn/vpn-tuijian/,subpillar,商业VPN推荐唯一规范URL
+VPN与机场区别,/vpn/vpn-vs-jichang/,article,双核心概念分界唯一URL
+机场推荐,/airports/,pillar,机场决策总入口唯一规范URL
+机场数据库,/brands/,database,33家品牌档案索引唯一URL
+光速云,/brands/guangsuyun/,brand_profile,品牌基础档案与套餐参数
+光速云评测,/reviews/guangsuyun/,flagship_review,万字级深度评测与成本分析
+客户端下载,/clients/,pillar,六大平台客户端总导航
+价格对比,/pricing/,pillar,月付/年付/一次性价格矩阵总入口
+网络百科,/wiki/,pillar,协议/线路/指标百科总入口
+网络诊断,/diagnostics/,pillar,故障诊断与风险情报总入口
+决策工具,/tools/,tool_hub,计算器与筛选器总入口

@@ -1,0 +1,442 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandCard from '../components/BrandCard.astro';
+import CTAButton from '../components/CTAButton.astro';
+import PerformanceReportChart from '../components/charts/PerformanceReportChart.astro';
+import { SITE } from '../config/site';
+import { ALL_BRANDS, ACTIVE_BRANDS, getBrandBySlug } from '../data/brands';
+import { PLATFORMS, PROXY_CLIENTS } from '../data/clients';
+import { RISK_NOTICES } from '../data/risks';
+
+const guangsuyun = getBrandBySlug('guangsuyun')!;
+const topFeatured = ACTIVE_BRANDS.slice(0, 6);
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: `${SITE.nameZh} (${SITE.nameEn})`,
+  url: SITE.domain,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE.domain}/search/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+---
+
+<BaseLayout
+  title={`${SITE.nameZh} (${SITE.nameEn}) — VPN指南、33家机场数据库与消费决策平台`}
+  description={SITE.description}
+  schemas={[websiteSchema]}
+>
+  <!-- Hero: Clear Network Observatory -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy step-reveal">
+        <span class="badge badge-primary">Clear Network Observatory · 纯白网络观测站</span>
+        <h1>看懂网络，选对服务：<br />VPN 指南 × 机场研究数据库</h1>
+        <p class="hero-lead">
+          {SITE.nameZh}（{SITE.nameEn}）是围绕 <strong>VPN 泛搜索知识科普</strong> 与 <strong>33 家机场品牌深度研究</strong> 构建的中文双核心消费决策平台。每条价格、流量周期、测速来源与客户端兼容数据均标明核实边界，拒绝虚构实测与盲目榜单。
+        </p>
+        <div class="hero-actions">
+          <a href="/airports/" class="btn btn-primary">进入机场推荐中心</a>
+          <a href="/vpn/" class="btn btn-secondary">阅读 VPN 选购指南</a>
+          <a href="/tools/" class="btn btn-secondary">打开决策计算器</a>
+        </div>
+        <div class="hero-stats mono">
+          <div><strong>{ALL_BRANDS.length}</strong><span>归档品牌实体</span></div>
+          <div><strong>{PROXY_CLIENTS.length}</strong><span>6大平台客户端</span></div>
+          <div><strong>3</strong><span>独立内容体系</span></div>
+          <div><strong>100%</strong><span>来源分级透明标注</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="obs-mini-card">
+          <div class="obs-mini-head">
+            <span class="mono">OBSERVATORY · ARCHITECTURE</span>
+            <span class="badge badge-ok">LIVE INDEX</span>
+          </div>
+          <div class="arch-flow" aria-label="VPN与机场网络架构观测示意">
+            <div class="arch-node">
+              <small>LOCAL CLIENT</small>
+              <strong>Mihomo / sing-box</strong>
+            </div>
+            <div class="arch-conn arch-conn-dashed" aria-hidden="true"></div>
+            <div class="arch-node arch-node-blue">
+              <small>TRANSIT</small>
+              <strong>IEPL / IPLC / BGP</strong>
+            </div>
+            <div class="arch-conn arch-conn-solid" aria-hidden="true"></div>
+            <div class="arch-node arch-node-green">
+              <small>EGRESS</small>
+              <strong>AI &amp; Web</strong>
+            </div>
+          </div>
+          <div class="arch-policy">
+            <small class="mono">DATA AUDIT POLICY</small>
+            <ul>
+              <li>区分月付 / 年付折算 / 一次性不限时流量周期</li>
+              <li>历史归档品牌不混入当前在售价格排行</li>
+            </ul>
+            <span class="arch-domain mono">FanQiang VPN · fanqiangvpn.biz</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Primary Featured Brand: 光速云 -->
+  <section class="section">
+    <div class="container">
+      <div class="flagship-panel card">
+        <div class="flagship-top">
+          <div>
+            <span class="badge badge-primary">第一商业主推品牌 · 2020年运营</span>
+            <h2>光速云（GuangSuYun）综合研究与套餐入口</h2>
+            <p>
+              采用 IEPL 专线与企业级内网专线架构（部分套餐提供 IPLC），支持 VLESS 协议，兼顾自研客户端与 Clash / Shadowrocket 第三方订阅。覆盖 <strong>¥99/年轻量版</strong>、<strong>¥25/月极速版</strong> 及 <strong>¥147 致敬斯诺克永久套餐</strong> 共 7 档方案。
+            </p>
+          </div>
+          <div class="flagship-cta">
+            <CTAButton brandId="guangsuyun" label="前往光速云官网注册" placement="home_flagship" />
+            <div class="flagship-links">
+              <a href="/reviews/guangsuyun/" class="btn btn-secondary">阅读万字旗舰评测</a>
+              <a href="/brands/guangsuyun/" class="btn btn-secondary">查看全部7档套餐</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4 flagship-metrics mono">
+          <div class="metric-box">
+            <small>年付入门（轻量版）</small>
+            <strong>¥99/年 · 69GB/月</strong>
+            <span>折合 ¥8.25/月（不打折）</span>
+          </div>
+          <div class="metric-box">
+            <small>月付入门（极速版）</small>
+            <strong>¥25/月 · 168GB/月</strong>
+            <span>半年9折 / 年付8折起</span>
+          </div>
+          <div class="metric-box">
+            <small>一次性不限时</small>
+            <strong>¥147 · 247GB总量</strong>
+            <span>流量不过期（不打折）</span>
+          </div>
+          <div class="metric-box">
+            <small>新人优惠码</small>
+            <strong>AMM</strong>
+            <span>具体折扣以活动页为准</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three Pillars Architecture -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>三大独立内容体系与统一数据底座</h2>
+        <p>不把 VPN 仅作为机场的附属栏目，也不将代理客户端与订阅服务混为一谈。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge">Knowledge Center</span>
+          <h3>知识中心：VPN 与技术百科</h3>
+          <p>覆盖 VPN 与机场本质区别、免费 VPN 隐私风险、IEPL/IPLC 专线原理、VLESS/Trojan 协议及订阅故障诊断。</p>
+          <div class="card-links">
+            <a href="/vpn/">VPN 指南 →</a>
+            <a href="/wiki/">网络百科 →</a>
+            <a href="/diagnostics/">网络诊断 →</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="badge badge-primary">Research Database</span>
+          <h3>研究数据库：33 家品牌与评测</h3>
+          <p>完整收录 33 家机场档案、历史价格、2026-10-19 用户提供非晚高峰测速记录与客观证据分级。</p>
+          <div class="card-links">
+            <a href="/brands/">品牌数据库 →</a>
+            <a href="/reviews/">深度评测 →</a>
+            <a href="/pricing/">价格与对比 →</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="badge badge-ok">Decision Center</span>
+          <h3>决策中心：计算器与排行</h3>
+          <p>按月付、年付折算、一次性不限时区分计费周期，提供每 GB 成本计算器、预算匹配与品牌横向比较。</p>
+          <div class="card-links">
+            <a href="/airports/">机场推荐 →</a>
+            <a href="/tools/">决策工具 →</a>
+            <a href="/clients/">客户端中心 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Brands Matrix (Top 6) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <h2>重点推荐品牌（商业展示前 6 名）</h2>
+          <p class="muted">按固定商业展示顺序排列；商业推荐顺序不等同于独立性能排名，点击可查看完整档案与来源状态。</p>
+        </div>
+        <a href="/brands/" class="btn btn-secondary">查看全部 33 家品牌 →</a>
+      </div>
+      <div class="grid-3">
+        {topFeatured.map((brand) => (
+          <BrandCard brand={brand} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-Platform Clients -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <h2>六大平台第三方代理客户端中心</h2>
+          <p class="muted">围绕 Mihomo、Xray 与 sing-box 生态整理，区分平台架构、维护状态与官方来源。</p>
+        </div>
+        <a href="/clients/" class="btn btn-secondary">浏览全部 {PROXY_CLIENTS.length} 款客户端 →</a>
+      </div>
+      <div class="grid-3">
+        {PLATFORMS.map((p) => {
+          const count = PROXY_CLIENTS.filter((c) => c.platforms.includes(p.id)).length;
+          return (
+            <a href={`/clients/#platform-${p.id}`} class="card platform-card">
+              <div class="platform-top">
+                <strong>{p.label}</strong>
+                <span class="badge mono">{count} 款</span>
+              </div>
+              <p>{p.desc}</p>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Network Lab Sample + Risk Notices -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>网络性能观测实验室与风险情报</h2>
+        <p>所有图表均标明数据来源级别与测试条件；未附原始证据的记录明确标注为历史参考。</p>
+      </div>
+      <PerformanceReportChart
+        brandName={guangsuyun.name}
+        accentColor={guangsuyun.accentColor}
+        performance={guangsuyun.performance}
+      />
+
+      <div class="grid-2" style="margin-top:1.5rem;">
+        {RISK_NOTICES.slice(0, 2).map((r) => (
+          <div class="card">
+            <span class:list={['badge', r.severity === 'high' ? 'badge-err' : 'badge-warn']}>{r.category}</span>
+            <h3 style="margin:0.6rem 0 0.4rem; font-size:1.05rem;">{r.title}</h3>
+            <p style="margin:0 0 0.6rem; font-size:0.9rem; color:var(--text-secondary);">{r.summary}</p>
+            <p style="margin:0; font-size:0.84rem; color:var(--text-muted);"><strong>建议：</strong>{r.mitigation}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Original Editorial Value Section on Home -->
+  <section class="section section-alt">
+    <div class="container prose" style="max-width: 900px;">
+      <h2>为什么需要把“VPN 指南”与“机场数据库”拆开又联合研究？</h2>
+      <p>
+        中文搜索用户在寻找跨境网络工具时，往往同时使用“翻墙VPN”“科学上网”“机场推荐”等词汇，但传统商业 VPN（如自研桌面/移动客户端、统一月费与全局加密隧道）与基于代理协议的“机场订阅服务”（VLESS、Trojan、Shadowsocks 搭配 Clash Verge Rev、Shadowrocket 等第三方客户端与 IEPL/IPLC 专线中转）在底层架构、计费逻辑、分流控制和风险边界上完全不同。
+      </p>
+      <p>
+        本站采用统一数据底座（<code>src/data/</code>）驱动全部价格排行、每 GB 成本核算与客户端兼容性索引：明确区分<strong>每月重置流量</strong>、<strong>全年总量（如 365 天 600GB）</strong>与<strong>一次性不限时流量包</strong>，并将已标注为 <code>historical</code> 的历史档案移出当前在售排行，帮助你在透明信息边界下做出更理性的消费决策。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 3rem 0 2.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .hero-copy h1 {
+    margin: 0.75rem 0 1rem;
+    font-size: clamp(1.8rem, 3vw, 2.55rem);
+    line-height: 1.22;
+    color: var(--text-primary);
+  }
+  .hero-lead {
+    font-size: 1.02rem;
+    color: var(--text-secondary);
+    margin: 0 0 1.4rem;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.6rem;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .hero-stats strong { display: block; font-size: 1.25rem; color: var(--accent-primary); }
+  .hero-stats span { font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted); }
+
+  .obs-mini-card {
+    background: var(--obs-bg);
+    border: 1px solid var(--obs-border);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    color: var(--obs-text);
+    box-shadow: var(--shadow-md);
+  }
+  .obs-mini-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.74rem;
+    color: var(--obs-muted);
+    margin-bottom: 0.85rem;
+  }
+  .arch-flow {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+  }
+  .arch-node {
+    flex: 1;
+    min-width: 0;
+    background: #111b2e;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 0.65rem 0.55rem;
+    text-align: center;
+  }
+  .arch-node-blue { border-color: #2563eb; }
+  .arch-node-green { border-color: #10b981; flex: 0.85; }
+  .arch-node small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    color: #94a3b8;
+    margin-bottom: 0.2rem;
+  }
+  .arch-node-blue small { color: #93c5fd; }
+  .arch-node-green small { color: #6ee7b7; }
+  .arch-node strong {
+    display: block;
+    font-size: 0.78rem;
+    color: #f8fafc;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+  .arch-conn {
+    width: 20px;
+    flex-shrink: 0;
+    height: 0;
+  }
+  .arch-conn-dashed { border-top: 2px dashed #60a5fa; }
+  .arch-conn-solid { border-top: 2.5px solid #10b981; }
+  .arch-policy {
+    background: #111b2e;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.8rem 0.95rem;
+  }
+  .arch-policy small {
+    display: block;
+    font-size: 0.68rem;
+    color: #94a3b8;
+    margin-bottom: 0.35rem;
+  }
+  .arch-policy ul {
+    margin: 0 0 0.45rem;
+    padding-left: 1.1rem;
+    font-size: 0.82rem;
+    color: #e2e8f0;
+    line-height: 1.55;
+  }
+  .arch-policy li { margin-bottom: 0.15rem; }
+  .arch-domain {
+    display: block;
+    font-size: 0.72rem;
+    color: #60a5fa;
+  }
+  @media (max-width: 520px) {
+    .arch-flow { flex-direction: column; align-items: stretch; }
+    .arch-conn { width: 0; height: 14px; align-self: center; border-top: none !important; }
+    .arch-conn-dashed { border-left: 2px dashed #60a5fa; }
+    .arch-conn-solid { border-left: 2.5px solid #10b981; }
+  }
+
+  .section { padding: 3rem 0; }
+  .section-alt { background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+  .section-head { margin-bottom: 1.5rem; }
+  .section-head h2, .section-head-row h2 { margin: 0 0 0.4rem; font-size: 1.5rem; }
+  .section-head p, .muted { margin: 0; color: var(--text-secondary); font-size: 0.94rem; }
+  .section-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .flagship-panel {
+    border: 1px solid rgba(37, 99, 235, 0.28);
+    border-left: 5px solid var(--accent-primary);
+    padding: 1.5rem;
+  }
+  .flagship-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .flagship-top h2 { margin: 0.5rem 0 0.6rem; font-size: 1.4rem; }
+  .flagship-top p { margin: 0; color: var(--text-secondary); font-size: 0.94rem; }
+  .flagship-cta { display: flex; flex-direction: column; gap: 0.75rem; }
+  .flagship-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .flagship-metrics { margin-top: 1.25rem; }
+  .metric-box {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+  }
+  .metric-box small { display: block; font-family: var(--font-sans); font-size: 0.74rem; color: var(--text-muted); }
+  .metric-box strong { display: block; font-size: 0.96rem; color: var(--text-primary); margin: 0.2rem 0; }
+  .metric-box span { font-family: var(--font-sans); font-size: 0.75rem; color: var(--text-secondary); }
+
+  .card-links { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.85rem; font-weight: 600; font-size: 0.9rem; }
+  .platform-card { text-decoration: none !important; transition: border-color 0.15s ease; }
+  .platform-card:hover { border-color: var(--accent-primary); }
+  .platform-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+  .platform-top strong { color: var(--text-primary); font-size: 1.02rem; }
+  .platform-card p { margin: 0; color: var(--text-secondary); font-size: 0.86rem; }
+
+  @media (max-width: 960px) {
+    .hero-grid, .flagship-top { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import RelatedContent from '../components/RelatedContent.astro';
+import { SITE } from '../config/site';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.domain },
+    { '@type': 'ListItem', position: 2, name: '评测方法论与证据分级', item: `${SITE.domain}/methodology/` },
+  ],
+};
+---
+
+<BaseLayout
+  title="评测方法论、证据分级与同口径比价规则"
+  description="公开 FanQiang VPN 的五级证据分类标准、2026-10-19 非晚高峰样本界定、每 GB 成本计算公式及资料冲突处理原则。"
+  schemas={[breadcrumbSchema]}
+>
+  <div class="container">
+    <Breadcrumb items={[{ name: '评测方法论', href: '/methodology/' }]} />
+
+    <header class="page-head">
+      <span class="badge badge-primary">E-E-A-T · 评测方法论</span>
+      <h1>评测方法论与证据分级标准</h1>
+      <p class="lead">
+        所有品牌档案、价格比较与性能图表均遵循统一的数据字典与证据分级规范，绝不将未经证实的用户提交记录包装为本站独立实测。
+      </p>
+    </header>
+
+    <section class="card" style="margin-top:1.5rem;">
+      <h2>一、五级证据分类体系</h2>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>证据等级标识</th>
+              <th>含义说明</th>
+              <th>页面展示约束</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>brand_official</code></td>
+              <td>源自品牌方公开官网、套餐表或官方公告渠道的规格与定价。</td>
+              <td>注明核对日期，区分常规在售与限时/限量活动条目。</td>
+            </tr>
+            <tr>
+              <td><code>user_provided</code></td>
+              <td>源自用户提供的测试文字记录（如 2026-10-19 五地区参考数据），未附带原始抓包日志或截图。</td>
+              <td>明确标注“非晚高峰”与“用户提供记录”，严禁宣称为本站独立实测。</td>
+            </tr>
+            <tr>
+              <td><code>editorial</code></td>
+              <td>基于已核实套餐表、协议特性与多品牌对比得出的编辑分析与场景建议。</td>
+              <td>结论必须可追溯到对应具体套餐数字或技术限制。</td>
+            </tr>
+            <tr>
+              <td><code>pending_verification</code></td>
+              <td>历史摘要与详细套餐表存在冲突、或关键参数（如协议/客户端）尚未确认的条目。</td>
+              <td>以“待核实”或“资料冲突记录”显式标红提醒，禁止编造补齐。</td>
+            </tr>
+            <tr>
+              <td><code>historical</code></td>
+              <td>已停服、暂停或不再有效服务的历史归档记录。</td>
+              <td>保留档案供查证，自动剔除出当前在售推荐与价格排行。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2" style="margin-top:1.5rem;">
+      <article class="card">
+        <h2>二、同口径价格与每 GB 成本公式</h2>
+        <p>为避免“只看首月标价忽略周期与流量重置规则”的误导，本站统一采用以下两套公开公式：</p>
+        <ul>
+          <li><strong>月度折算价格（元/月）</strong>：年付总价 ÷ 12（半年付 ÷ 6，两年付 ÷ 24），用于横向比较不同周期套餐的现金流门槛。</li>
+          <li><strong>理论每 GB 成本（元/GB）</strong>：实付周期总价 ÷ 周期内总可用流量（例如年付按“月流量 × 12”计算总可用流量，一次性不限时按总流量计算）。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>三、资料冲突与空白字段处理铁律</h2>
+        <ul>
+          <li><strong>不强行对齐冲突：</strong>当早期旧摘要与最新详细套餐表存在出入时（如价格或流量差异），保留冲突说明并在页面显式提示以结算页为准。</li>
+          <li><strong>空白即空白：</strong>对于未记录测速数据的品牌（如测速表为“—”），严禁通过同类品牌均值推算或生成虚假评分（如编造 4.9/5 星）。</li>
+          <li><strong>限时条款隔离：</strong>节假日限时特价与限量款不作为常规价格参与主力推荐对比。</li>
+        </ul>
+      </article>
+    </section>
+
+    <RelatedContent links={[
+      { title: '关于我们与商业披露', href: '/about/', desc: '了解本站团队定位、光速云主推披露与 TG 联系方式' },
+      { title: '品牌横向比较中心', href: '/compare/', desc: '查看同口径对比矩阵与多品牌选型结论' },
+      { title: '交互式预算与成本计算器', href: '/tools/', desc: '亲自输入月流量与预算匹配在售套餐' },
+      { title: '33 家品牌数据库', href: '/brands/', desc: '检索全库品牌证据状态与套餐明细' },
+    ]} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,282 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { ACTIVE_BRANDS, getAllActivePlans } from '../../data/brands';
+import { PROXY_CLIENTS, PLATFORMS } from '../../data/clients';
+import { PROMOTION_LINKS } from '../../config/promotion';
+import { getCostPerGb, getMonthlyEquivalent } from '../../utils/pricing';
+
+const activePlans = getAllActivePlans(false).map((p) => ({
+  ...p,
+  monthlyEq: getMonthlyEquivalent(p),
+  costPerGb: getCostPerGb(p),
+  affiliateUrl: PROMOTION_LINKS[p.brandId]?.url ?? '',
+}));
+
+const activeBrandsSummary = ACTIVE_BRANDS.map((b) => ({
+  id: b.id,
+  slug: b.slug,
+  name: b.name,
+  foundedYear: b.foundedYear,
+  protocols: b.protocols,
+  lineTypes: b.lineTypes,
+  clientMode: b.clientMode,
+  deviceLimit: b.deviceLimit,
+  regionsSummary: b.regionsSummary,
+  affiliateUrl: PROMOTION_LINKS[b.id]?.url ?? '',
+  promoCode: PROMOTION_LINKS[b.id]?.promoCodes[0]?.code ?? '无',
+}));
+---
+
+<BaseLayout
+  title="交互式消费决策工具 — 预算匹配、每GB成本、不限时估算与品牌横向比较"
+  description="提供真正可运算的机场预算选择器、每GB流量成本计算器、不限时流量包使用月数估算器、品牌横向对比器与客户端兼容性查询。"
+>
+  <div class="container">
+    <Breadcrumb items={[{ name: '决策工具', href: '/tools/' }]} />
+
+    <header class="page-head">
+      <span class="badge badge-ok">Decision Center · 客观数学核算（排除历史档案与定制套餐）</span>
+      <h1>消费决策与成本计算工具箱</h1>
+      <p class="lead">
+        所有计算严格读取统一数据底座：年付折算月价 = 实际年付 ÷ 12；周期重置每 GB 成本 = 周期实付 ÷ 周期总流量；一次性包每 GB 成本 = 实付 ÷ 总流量。历史档案不混入当前匹配结果。
+      </p>
+    </header>
+
+    <!-- Tool 1: Budget & Plan Matcher -->
+    <section class="card tool-card" id="budget-matcher">
+      <h2>1. 预算与套餐智能匹配器</h2>
+      <div class="tool-controls">
+        <label>
+          <span>计费周期</span>
+          <select id="toolCycle">
+            <option value="monthly">月付（按月订阅）</option>
+            <option value="annual">年付（按年支付，看折算月价）</option>
+            <option value="onetime">一次性付费（不限时流量包）</option>
+          </select>
+        </label>
+        <label>
+          <span>预算上限（CNY 实付金额）</span>
+          <input type="number" id="toolMaxPrice" value="150" min="1" max="5000" />
+        </label>
+        <label>
+          <span>最低流量需求（GB）</span>
+          <input type="number" id="toolMinTraffic" value="60" min="1" max="5000" />
+        </label>
+      </div>
+      <div class="table-wrap" style="margin-top:1rem;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>实付金额</th>
+              <th>折算月价</th>
+              <th>流量 / 周期</th>
+              <th>每GB成本</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="matcherResults" class="mono"></tbody>
+        </table>
+      </div>
+      <p id="matcherEmpty" class="muted" hidden style="margin-top:0.75rem;">当前筛选条件下无匹配在售套餐，请提高预算或调整流量需求。</p>
+    </section>
+
+    <!-- Tool 2: Custom Cost-per-GB & Onetime Duration Calculator -->
+    <section class="grid-2" style="margin:1.75rem 0;">
+      <div class="card tool-card" id="onetime-calc">
+        <h2>2. 不限时流量包可用月数估算器</h2>
+        <div class="tool-controls-col">
+          <label>
+            <span>一次性套餐总流量 (GB)</span>
+            <input type="number" id="otTotalGb" value="247" min="1" />
+          </label>
+          <label>
+            <span>预估每月实际消耗 (GB/月)</span>
+            <input type="number" id="otMonthlyUse" value="30" min="1" />
+          </label>
+          <label>
+            <span>套餐实付金额 (CNY)</span>
+            <input type="number" id="otPrice" value="147" min="1" />
+          </label>
+        </div>
+        <div class="calc-output mono" id="otOutput">
+          预计可用 <strong>8.2 个月</strong> · 单价 <strong>¥0.5951 / GB</strong>
+        </div>
+      </div>
+
+      <div class="card tool-card" id="client-compat">
+        <h2>3. 六大平台客户端快速查询</h2>
+        <div class="tool-controls-col">
+          <label>
+            <span>选择设备系统</span>
+            <select id="clientPlatSelect">
+              {PLATFORMS.map((p) => <option value={p.id}>{p.label}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>所需协议（可选）</span>
+            <select id="clientProtoSelect">
+              <option value="all">全部协议</option>
+              <option value="VLESS">VLESS</option>
+              <option value="Trojan">Trojan</option>
+              <option value="Shadowsocks">Shadowsocks</option>
+              <option value="Hysteria 2">Hysteria 2</option>
+            </select>
+          </label>
+        </div>
+        <ul id="clientCompatList" class="compat-list"></ul>
+      </div>
+    </section>
+
+    <!-- Tool 3: Brand Side-by-Side Comparator -->
+    <section class="card tool-card" id="brand-compare">
+      <h2>4. 品牌横向对比器（任选两家在售品牌）</h2>
+      <div class="tool-controls">
+        <label>
+          <span>品牌 A</span>
+          <select id="cmpBrandA">
+            {activeBrandsSummary.map((b, i) => <option value={b.id} selected={i === 0}>{b.name}</option>)}
+          </select>
+        </label>
+        <label>
+          <span>品牌 B</span>
+          <select id="cmpBrandB">
+            {activeBrandsSummary.map((b, i) => <option value={b.id} selected={i === 1}>{b.name}</option>)}
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap" style="margin-top:1rem;">
+        <table class="data-table">
+          <thead><tr><th>对比维度</th><th id="cmpHeadA">品牌 A</th><th id="cmpHeadB">品牌 B</th></tr></thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ activePlans, activeBrandsSummary, PROXY_CLIENTS }}>
+  const periodLabels = { monthly_reset: '每月重置', annual_total: '全年总量', onetime_total: '一次性不限时', unknown: '未注明' };
+  const modeLabels = { both: '自研 + 第三方订阅', proprietary_only: '仅专属客户端', third_party_only: '第三方订阅', unknown: '待核实' };
+
+  function renderMatcher() {
+    const cycle = document.getElementById('toolCycle').value;
+    const maxP = Number(document.getElementById('toolMaxPrice').value) || 99999;
+    const minT = Number(document.getElementById('toolMinTraffic').value) || 0;
+    const tbody = document.getElementById('matcherResults');
+    const empty = document.getElementById('matcherEmpty');
+
+    const matches = activePlans
+      .filter((p) => p.billingCycle === cycle && p.priceCny <= maxP && (p.trafficGb ?? 0) >= minT)
+      .sort((a, b) => a.priceCny - b.priceCny);
+
+    tbody.innerHTML = matches.map((p) => `
+      <tr>
+        <td style="font-family:var(--font-sans);font-weight:700;"><a href="/brands/${p.brandSlug}/">${p.brandName}</a></td>
+        <td style="font-family:var(--font-sans);">${p.name}</td>
+        <td>¥${p.priceCny}</td>
+        <td>${p.monthlyEq !== null ? `¥${p.monthlyEq}/月` : '—'}</td>
+        <td>${p.trafficGb ?? '—'} GB (${periodLabels[p.trafficPeriod]})</td>
+        <td>${p.costPerGb !== null ? `¥${p.costPerGb}` : '—'}</td>
+        <td style="font-family:var(--font-sans);"><a href="${p.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener">官网</a></td>
+      </tr>
+    `).join('');
+    empty.hidden = matches.length > 0;
+  }
+
+  function renderOnetime() {
+    const total = Number(document.getElementById('otTotalGb').value) || 0;
+    const monthly = Number(document.getElementById('otMonthlyUse').value) || 0;
+    const price = Number(document.getElementById('otPrice').value) || 0;
+    const out = document.getElementById('otOutput');
+    if (total <= 0 || monthly <= 0 || price <= 0) {
+      out.textContent = '请输入大于 0 的有效数值。';
+      return;
+    }
+    const months = (total / monthly).toFixed(1);
+    const perGb = (price / total).toFixed(4);
+    out.innerHTML = `预计可用 <strong>${months} 个月</strong> · 折合 <strong>¥${perGb} / GB</strong>`;
+  }
+
+  function renderClients() {
+    const plat = document.getElementById('clientPlatSelect').value;
+    const proto = document.getElementById('clientProtoSelect').value;
+    const list = document.getElementById('clientCompatList');
+    const matched = PROXY_CLIENTS.filter(
+      (c) => c.platforms.includes(plat) && (proto === 'all' || c.protocols.includes(proto))
+    );
+    list.innerHTML = matched.map((c) => `
+      <li><a href="/clients/${c.slug}/"><strong>${c.name}</strong></a> <span>(${c.cores.join('/')})</span></li>
+    `).join('');
+  }
+
+  function renderCompare() {
+    const idA = document.getElementById('cmpBrandA').value;
+    const idB = document.getElementById('cmpBrandB').value;
+    const a = activeBrandsSummary.find((x) => x.id === idA);
+    const b = activeBrandsSummary.find((x) => x.id === idB);
+    if (!a || !b) return;
+    document.getElementById('cmpHeadA').textContent = a.name;
+    document.getElementById('cmpHeadB').textContent = b.name;
+    const rows = [
+      ['资料开业年份', a.foundedYear || '待核实', b.foundedYear || '待核实'],
+      ['传输协议', a.protocols.join(' / '), b.protocols.join(' / ')],
+      ['线路类型', a.lineTypes.join(' · '), b.lineTypes.join(' · ')],
+      ['客户端支持', modeLabels[a.clientMode], modeLabels[b.clientMode]],
+      ['设备限制', a.deviceLimit, b.deviceLimit],
+      ['地区覆盖', a.regionsSummary, b.regionsSummary],
+      ['优惠码', a.promoCode, b.promoCode],
+    ];
+    document.getElementById('cmpBody').innerHTML = rows.map((r) => `
+      <tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>
+    `).join('');
+  }
+
+  ['toolCycle', 'toolMaxPrice', 'toolMinTraffic'].forEach((id) =>
+    document.getElementById(id)?.addEventListener('input', renderMatcher)
+  );
+  ['otTotalGb', 'otMonthlyUse', 'otPrice'].forEach((id) =>
+    document.getElementById(id)?.addEventListener('input', renderOnetime)
+  );
+  ['clientPlatSelect', 'clientProtoSelect'].forEach((id) =>
+    document.getElementById(id)?.addEventListener('change', renderClients)
+  );
+  ['cmpBrandA', 'cmpBrandB'].forEach((id) =>
+    document.getElementById(id)?.addEventListener('change', renderCompare)
+  );
+
+  renderMatcher();
+  renderOnetime();
+  renderClients();
+  renderCompare();
+</script>
+
+<style>
+  .page-head { margin-bottom: 1.5rem; }
+  .page-head h1 { margin: 0.5rem 0 0.6rem; font-size: 2rem; }
+  .lead { color: var(--text-secondary); max-width: 78ch; }
+  .tool-card h2 { margin-top: 0; font-size: 1.25rem; }
+  .tool-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .tool-controls-col { display: grid; gap: 0.85rem; }
+  .tool-card label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; }
+  .tool-card input, .tool-card select {
+    padding: 0.52rem 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+  }
+  .calc-output {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    background: var(--accent-soft);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+  }
+  .compat-list { margin: 1rem 0 0; padding-left: 1.2rem; font-size: 0.9rem; }
+  .compat-list li { margin-bottom: 0.35rem; }
+  @media (max-width: 760px) {
+    .tool-controls { grid-template-columns: 1fr; }
+  }
+</style>

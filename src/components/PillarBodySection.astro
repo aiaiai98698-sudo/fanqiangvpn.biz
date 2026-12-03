@@ -1,0 +1,77 @@
+---
+import ArticleTOC, { type HeadingItem } from './ArticleTOC.astro';
+import FAQ, { type FaqItem } from './FAQ.astro';
+import RelatedContent from './RelatedContent.astro';
+import DataStatus from './DataStatus.astro';
+import type { EvidenceTier } from '../data/types';
+
+interface Props {
+  answerFirst: string;
+  headings: HeadingItem[];
+  faqs?: FaqItem[];
+  relatedLinks?: { title: string; href: string; desc?: string }[];
+  evidenceTier: EvidenceTier;
+  updatedAt: string;
+  verifiedAt?: string;
+}
+
+const { answerFirst, headings, faqs = [], relatedLinks = [], evidenceTier, updatedAt, verifiedAt } = Astro.props;
+---
+
+<section class="pillar-body-wrap">
+  <DataStatus tier={evidenceTier} updatedAt={updatedAt} verifiedAt={verifiedAt} />
+
+  <div class="answer-first-box">
+    <strong>核心结论（Answer-First）</strong>
+    <p>{answerFirst}</p>
+  </div>
+
+  <div class="pillar-grid">
+    <div class="prose pillar-prose" data-pillar-body>
+      <slot />
+    </div>
+    <aside class="pillar-sidebar">
+      <ArticleTOC headings={headings} />
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+  <RelatedContent links={relatedLinks} />
+</section>
+
+<style>
+  .pillar-body-wrap {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .answer-first-box {
+    background: var(--accent-soft);
+    border: 1px solid rgba(37, 99, 235, 0.24);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.2rem;
+    margin: 0.75rem 0 1.75rem;
+  }
+  .answer-first-box strong {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--accent-primary);
+    margin-bottom: 0.35rem;
+  }
+  .answer-first-box p {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 2.25rem;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .pillar-grid { grid-template-columns: 1fr; }
+    .pillar-sidebar { order: -1; }
+  }
+</style>

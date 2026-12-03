@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { ALL_BRANDS } from '../../data/brands';
+import { PROXY_CLIENTS } from '../../data/clients';
+
+const guides = await getCollection('guides', ({ data }) => !data.draft);
+const reviews = await getCollection('reviews', ({ data }) => !data.draft);
+const wiki = await getCollection('wiki', ({ data }) => !data.draft);
+const diagnostics = await getCollection('diagnostics', ({ data }) => !data.draft);
+---
+
+<BaseLayout
+  title="HTML 网站地图 — 全站专题、33家品牌与客户端索引"
+  description="FanQiang VPN 全站完整 HTML 网站地图，收录全部一级栏目、深度评测、33家品牌档案、六大平台客户端与网络百科。"
+>
+  <div class="container">
+    <Breadcrumb items={[{ name: '网站地图', href: '/sitemap/' }]} />
+    <h1>HTML 网站地图</h1>
+    <p style="color:var(--text-secondary);">同步提供 <a href="/sitemap-index.xml">XML Sitemap</a> 与 <a href="/rss.xml">RSS 订阅</a>。</p>
+
+    <div class="grid-2" style="margin-top:1.5rem;">
+      <section class="card">
+        <h2>核心栏目与价格决策</h2>
+        <ul>
+          <li><a href="/">首页（Clear Network Observatory）</a></li>
+          <li><a href="/vpn/">VPN 指南总览</a></li>
+          <li><a href="/airports/">机场推荐与选型中心</a></li>
+          <li><a href="/brands/">33家品牌数据库</a></li>
+          <li><a href="/reviews/">深度评测中心</a></li>
+          <li><a href="/pricing/">价格与成本对比</a> · <a href="/pricing/monthly/">月付</a> · <a href="/pricing/annual/">年付</a> · <a href="/pricing/onetime/">一次性</a></li>
+          <li><a href="/clients/">六大平台代理客户端中心</a></li>
+          <li><a href="/wiki/">网络技术与协议百科</a></li>
+          <li><a href="/diagnostics/">网络诊断与风险情报</a></li>
+          <li><a href="/tools/">交互式消费决策工具</a></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>深度专题、评测与百科</h2>
+        <ul>
+          {guides.map((g) => (
+            <li><a href={`/${g.data.category}/${g.id.replace(/^(vpn|airports)\//, '')}/`}>{g.data.h1 ?? g.data.title}</a></li>
+          ))}
+          {reviews.map((r) => (
+            <li><a href={`/reviews/${r.id}/`}>{r.data.h1 ?? r.data.title}</a></li>
+          ))}
+          {wiki.map((w) => (
+            <li><a href={`/wiki/${w.id}/`}>{w.data.h1 ?? w.data.title}</a></li>
+          ))}
+          {diagnostics.map((d) => (
+            <li><a href={`/diagnostics/${d.id}/`}>{d.data.h1 ?? d.data.title}</a></li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <div class="grid-2" style="margin-top:1.5rem;">
+      <section class="card">
+        <h2>全部 33 家机场品牌档案</h2>
+        <ul style="columns:2;">
+          {ALL_BRANDS.map((b) => (
+            <li><a href={`/brands/${b.slug}/`}>{b.commercialOrder}. {b.name}</a></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>全部 {PROXY_CLIENTS.length} 款代理客户端档案</h2>
+        <ul style="columns:2;">
+          {PROXY_CLIENTS.map((c) => (
+            <li><a href={`/clients/${c.slug}/`}>{c.name}</a></li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

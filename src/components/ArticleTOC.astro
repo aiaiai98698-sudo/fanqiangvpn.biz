@@ -1,0 +1,68 @@
+---
+export interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: HeadingItem[];
+}
+
+const { headings } = Astro.props;
+const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{tocItems.length > 0 && (
+  <aside class="toc-box" aria-label="文章目录">
+    <div class="toc-title">本文目录</div>
+    <ul class="toc-list">
+      {tocItems.map((h) => (
+        <li class:list={[`depth-${h.depth}`]}>
+          <a href={`#${h.slug}`}>{h.text}</a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
+
+<style>
+  .toc-box {
+    position: sticky;
+    top: 5.5rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+  }
+  .toc-title {
+    font-size: 0.86rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+    margin-bottom: 0.65rem;
+  }
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.85rem;
+  }
+  .toc-list li {
+    margin-bottom: 0.42rem;
+    line-height: 1.45;
+  }
+  .toc-list li.depth-3 {
+    padding-left: 0.85rem;
+    font-size: 0.81rem;
+  }
+  .toc-list a {
+    color: var(--text-secondary);
+  }
+  .toc-list a:hover {
+    color: var(--accent-primary);
+  }
+</style>

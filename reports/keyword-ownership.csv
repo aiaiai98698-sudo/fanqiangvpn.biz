@@ -1,0 +1,41 @@
+keywordId,keyword,primaryIntent,targetUrl,parentHub,ownershipStatus
+kw-home,"翻墙VPN / FanQiang VPN",navigational,/,/,owned
+kw-vpn-hub,"VPN 指南与推荐",informational,/vpn/,/vpn/,owned
+kw-vpn-tuijian,"VPN推荐",commercial,/vpn/vpn-tuijian/,/vpn/,owned
+kw-mianfei-vpn,"免费VPN风险",informational,/vpn/mianfei-vpn/,/vpn/,owned
+kw-vpn-vs-jichang,"VPN和机场的区别",informational,/vpn/vpn-vs-jichang/,/vpn/,owned
+kw-openwrt,"OpenWrt软路由透明代理",tutorial,/vpn/openwrt-soft-router/,/vpn/,owned
+kw-airports-hub,"机场推荐总榜",commercial,/airports/,/airports/,owned
+kw-airports-xingjiabi,"高性价比机场推荐",commercial,/airports/xingjiabi/,/airports/,owned
+kw-airports-ai,"AI与流媒体解锁机场",commercial,/airports/ai-unlock/,/airports/,owned
+kw-brands-hub,"机场品牌数据库",navigational,/brands/,/brands/,owned
+kw-reviews-hub,"机场深度评测中心",commercial,/reviews/,/reviews/,owned
+kw-review-gsy,"光速云评测",commercial,/reviews/guangsuyun/,/reviews/,owned
+kw-review-mg,"暮光加速评测",commercial,/reviews/muguang/,/reviews/,owned
+kw-review-fmy,"飞猫云评测",commercial,/reviews/feimaoyun/,/reviews/,owned
+kw-review-wf,"微风网络评测",commercial,/reviews/weifeng/,/reviews/weifeng/,owned
+kw-review-dly,"大佬云评测",commercial,/reviews/dalaoyun/,/reviews/,owned
+kw-review-xdm,"星岛梦评测",commercial,/reviews/xingdaomeng/,/reviews/,owned
+kw-review-wty,"唯兔云评测",commercial,/reviews/weituyun/,/reviews/,owned
+kw-review-yxr,"隐形人评测",commercial,/reviews/yinxingren/,/reviews/,owned
+kw-review-u1s1,"U1S1评测",commercial,/reviews/u1s1/,/reviews/,owned
+kw-compare-hub,"机场品牌横向比较",commercial,/compare/,/compare/,owned
+kw-cmp-gsy-mg,"光速云vs暮光加速",commercial,/compare/guangsuyun-vs-muguang/,/compare/,owned
+kw-cmp-gsy-fmy,"光速云vs飞猫云",commercial,/compare/guangsuyun-vs-feimaoyun/,/compare/,owned
+kw-cmp-gsy-wty,"光速云vs唯兔云",commercial,/compare/guangsuyun-vs-weituyun/,/compare/,owned
+kw-cmp-gsy-yxr,"光速云vs隐形人",commercial,/compare/guangsuyun-vs-yinxingren/,/compare/,owned
+kw-pricing-hub,"机场价格与成本对比",commercial,/pricing/,/pricing/,owned
+kw-pricing-monthly,"月付机场套餐对比",commercial,/pricing/monthly/,/pricing/,owned
+kw-pricing-annual,"年付机场套餐对比",commercial,/pricing/annual/,/pricing/,owned
+kw-pricing-onetime,"一次性不限时机场套餐",commercial,/pricing/onetime/,/pricing/,owned
+kw-clients-hub,"代理客户端下载与百科",navigational,/clients/,/clients/,owned
+kw-wiki-hub,"网络技术百科",informational,/wiki/,/wiki/,owned
+kw-wiki-iepl,"IEPL与IPLC专线区别",informational,/wiki/iepl-vs-iplc/,/wiki/,owned
+kw-wiki-vless,"VLESS与Trojan协议对比",informational,/wiki/vless-vs-trojan/,/wiki/,owned
+kw-wiki-metrics,"延迟抖动丢包率指标",informational,/wiki/network-metrics/,/wiki/,owned
+kw-wiki-cvr-fc,"Clash Verge Rev vs FlClash",comparison,/wiki/clash-verge-rev-vs-flclash/,/wiki/,owned
+kw-diag-hub,"网络故障诊断中心",troubleshooting,/diagnostics/,/diagnostics/,owned
+kw-diag-sub,"订阅更新失败排查",troubleshooting,/diagnostics/subscription-failed/,/diagnostics/,owned
+kw-diag-ai,"AI地区限制排查",troubleshooting,/diagnostics/ai-region-block/,/diagnostics/,owned
+kw-diag-dns,"DNS泄漏与Fake-IP冲突排查",troubleshooting,/diagnostics/dns-leak-and-fake-ip/,/diagnostics/,owned
+kw-tools,"每GB成本计算器与预算匹配",utility,/tools/,/tools/,owned

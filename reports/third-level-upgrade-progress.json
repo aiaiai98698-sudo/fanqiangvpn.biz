@@ -1,0 +1,18 @@
+{
+  "updatedAt": "2026-12-03T13:10:30+08:00",
+  "thresholdHanChars": 10000,
+  "allPassed": true,
+  "items": [
+    { "id": "review-guangsuyun", "type": "brand_review", "route": "/reviews/guangsuyun/", "minHanChars": 10000, "targetHanChars": 20000, "baselineHanChars": 3826, "effectiveHanChars": 10113, "status": "passed" },
+    { "id": "review-muguang", "type": "brand_review", "route": "/reviews/muguang/", "minHanChars": 10000, "targetHanChars": 12000, "baselineHanChars": 1122, "effectiveHanChars": 10517, "status": "passed" },
+    { "id": "review-feimaoyun", "type": "brand_review", "route": "/reviews/feimaoyun/", "minHanChars": 10000, "targetHanChars": 12000, "baselineHanChars": 1187, "effectiveHanChars": 10352, "status": "passed" },
+    { "id": "review-weifeng", "type": "brand_review", "route": "/reviews/weifeng/", "minHanChars": 10000, "targetHanChars": 12000, "baselineHanChars": 950, "effectiveHanChars": 10065, "status": "passed" },
+    { "id": "review-dalaoyun", "type": "brand_review", "route": "/reviews/dalaoyun/", "minHanChars": 10000, "targetHanChars": 11000, "baselineHanChars": 1051, "effectiveHanChars": 10051, "status": "passed" },
+    { "id": "review-xingdaomeng", "type": "brand_review", "route": "/reviews/xingdaomeng/", "minHanChars": 10000, "targetHanChars": 12000, "baselineHanChars": 1036, "effectiveHanChars": 10032, "status": "passed" },
+    { "id": "compare-guangsuyun-vs-muguang", "type": "brand_comparison", "route": "/compare/guangsuyun-vs-muguang/", "minHanChars": 10000, "targetHanChars": 12000, "baselineHanChars": 0, "effectiveHanChars": 10053, "status": "passed" },
+    { "id": "compare-guangsuyun-vs-feimaoyun", "type": "brand_comparison", "route": "/compare/guangsuyun-vs-feimaoyun/", "minHanChars": 10000, "targetHanChars": 12000, "baselineHanChars": 0, "effectiveHanChars": 10038, "status": "passed" },
+    { "id": "l3-openwrt-soft-router", "type": "long_tail_guide", "route": "/vpn/openwrt-soft-router/", "minHanChars": 10000, "targetHanChars": 12000, "baselineHanChars": 0, "effectiveHanChars": 10023, "status": "passed" },
+    { "id": "l3-clash-verge-rev-vs-flclash", "type": "long_tail_guide", "route": "/wiki/clash-verge-rev-vs-flclash/", "minHanChars": 10000, "targetHanChars": 12000, "baselineHanChars": 0, "effectiveHanChars": 10029, "status": "passed" },
+    { "id": "l3-dns-leak-and-fake-ip", "type": "long_tail_guide", "route": "/diagnostics/dns-leak-and-fake-ip/", "minHanChars": 10000, "targetHanChars": 12000, "baselineHanChars": 0, "effectiveHanChars": 10012, "status": "passed" }
+  ]
+}

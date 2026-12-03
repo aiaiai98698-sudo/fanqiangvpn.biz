@@ -1,0 +1,45 @@
+---
+import type { EvidenceTier } from '../data/types';
+
+interface Props {
+  tier: EvidenceTier;
+  updatedAt?: string;
+  verifiedAt?: string;
+}
+
+const { tier, updatedAt, verifiedAt } = Astro.props;
+
+const labels: Record<EvidenceTier, { text: string; cls: string }> = {
+  site_measured: { text: '本站独立实测', cls: 'badge-ok' },
+  vendor_official: { text: '品牌官方资料', cls: 'badge-primary' },
+  user_provided: { text: '用户提供资料（未附原始实测证据）', cls: 'badge-warn' },
+  third_party: { text: '第三方来源', cls: 'badge-primary' },
+  historical: { text: '历史归档记录（非当前在售/实测）', cls: 'badge-err' },
+  editorial: { text: '编辑客观分析与核算', cls: 'badge-primary' },
+  unverified: { text: '待核实信息', cls: 'badge-warn' },
+  not_tested: { text: '尚未测试', cls: '' },
+};
+
+const info = labels[tier] ?? labels.unverified;
+---
+
+<div class="data-status-bar">
+  <span class:list={['badge', info.cls]}>数据来源：{info.text}</span>
+  {verifiedAt && <span class="meta-item">核实日期：<time datetime={verifiedAt}>{verifiedAt}</time></span>}
+  {updatedAt && <span class="meta-item">最近更新：<time datetime={updatedAt}>{updatedAt}</time></span>}
+</div>
+
+<style>
+  .data-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0.5rem 0 1rem;
+  }
+  .meta-item {
+    font-variant-numeric: tabular-nums;
+  }
+</style>

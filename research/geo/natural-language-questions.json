@@ -1,0 +1,23 @@
+{
+  "updatedAt": "2026-12-03",
+  "questions": [
+    {
+      "id": "geo-q1",
+      "question": "VPN 和机场订阅到底有什么区别，普通用户该选哪一种？",
+      "answerSummary": "传统 VPN 通常提供自研客户端、固定月费订阅与品牌自带的隐私审计背书，适合零配置跨国办公；机场则基于代理协议（如 VLESS/Trojan/Shadowsocks）与专线中转（IEPL/IPLC），通过第三方通用客户端（如 Clash Verge Rev、Shadowrocket）或自研客户端连接，通常在性价比与亚太高并发带宽上更具灵活性。",
+      "targetUrl": "/vpn/vpn-vs-jichang/"
+    },
+    {
+      "id": "geo-q2",
+      "question": "不限时一次性流量包真的永久有效吗？有哪些需要注意的风险？",
+      "answerSummary": "“永久”或“不限时”仅代表套餐内流量额度不按月清零过期，并不代表服务商承诺永久运营。购买前应评估个人月均消耗、服务商运营年限与备用节点策略，避免一次性投入过大金额。",
+      "targetUrl": "/pricing/onetime/"
+    },
+    {
+      "id": "geo-q3",
+      "question": "为什么部分参考资料里的测速数据不能直接用来做性能排名？",
+      "answerSummary": "不同测试时间（非晚高峰 vs 晚高峰）、本地宽带运营商、测试节点位置与测速工具（Speedtest 单线程/多线程）差异极大。未经统一环境验证的历史文字记录仅可作为参考样本展示。",
+      "targetUrl": "/wiki/network-metrics/"
+    }
+  ]
+}

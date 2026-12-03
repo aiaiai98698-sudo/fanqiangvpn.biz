@@ -1,0 +1,108 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import PillarBodySection from '../../components/PillarBodySection.astro';
+import { SITE } from '../../config/site';
+
+const reviews = await getCollection('reviews', ({ data }) => !data.draft);
+const pillar = await getEntry('pillars', 'reviews');
+if (!pillar) throw new Error('Missing src/content/pillars/reviews.md');
+const { Content, headings } = await render(pillar);
+
+const canonicalUrl = `${SITE.domain}/reviews/`;
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE.domain },
+      { '@type': 'ListItem', position: 2, name: '深度评测', item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: pillar.data.h1 ?? pillar.data.title,
+    description: pillar.data.description,
+    datePublished: pillar.data.publishedAt,
+    dateModified: pillar.data.updatedAt,
+    mainEntityOfPage: canonicalUrl,
+  },
+];
+if (pillar.data.faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: pillar.data.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={pillar.data.title}
+  description={pillar.data.description}
+  ogType="article"
+  publishedAt={pillar.data.publishedAt}
+  updatedAt={pillar.data.updatedAt}
+  schemas={schemas}
+  showReadingProgress={true}
+>
+  <div class="container">
+    <Breadcrumb items={[{ name: '深度评测', href: '/reviews/' }]} />
+    <header class="page-head">
+      <span class="badge badge-primary">Research Database · 万字级旗舰与重点品牌评测</span>
+      <h1>{pillar.data.h1 ?? pillar.data.title}</h1>
+      <p class="lead">
+        每篇评测均基于实际收录的套餐条款、优惠规则、协议线路、客户端模式与历史测速来源边界撰写，不虚构晚高峰测速，不将商业主推等同于客观实测第一。
+      </p>
+    </header>
+
+    <div class="grid-2" style="margin-bottom:2rem;">
+      {reviews.map((rev) => (
+        <a href={`/reviews/${rev.id}/`} class="card article-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="badge badge-primary">{rev.data.primaryKeyword}</span>
+            <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">{rev.data.updatedAt}</span>
+          </div>
+          <h3>{rev.data.h1 ?? rev.data.title}</h3>
+          <p>{rev.data.description}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="card" style="margin-bottom:2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+      <div>
+        <strong style="font-size:1.05rem;">品牌同口径横向对比中心</strong>
+        <p style="margin:0.25rem 0 0; font-size:0.88rem; color:var(--text-secondary);">查看光速云 vs 暮光加速、光速云 vs 飞猫云等同价位深度横评与选型对比。</p>
+      </div>
+      <a href="/compare/" class="btn btn-primary">进入横向对比中心 →</a>
+    </div>
+
+    <PillarBodySection
+      answerFirst={pillar.data.answerFirst}
+      headings={headings}
+      faqs={pillar.data.faqs}
+      relatedLinks={pillar.data.relatedLinks}
+      evidenceTier={pillar.data.evidenceTier}
+      updatedAt={pillar.data.updatedAt}
+      verifiedAt={pillar.data.verifiedAt}
+    >
+      <Content />
+    </PillarBodySection>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head { margin-bottom: 1.5rem; }
+  .page-head h1 { margin: 0.5rem 0 0.6rem; font-size: 2rem; }
+  .lead { color: var(--text-secondary); max-width: 78ch; }
+  .article-card { text-decoration: none !important; transition: border-color 0.15s ease; }
+  .article-card:hover { border-color: var(--accent-primary); }
+  .article-card h3 { margin: 0.6rem 0 0.4rem; color: var(--text-primary); font-size: 1.15rem; }
+  .article-card p { margin: 0; color: var(--text-secondary); font-size: 0.88rem; }
+</style>

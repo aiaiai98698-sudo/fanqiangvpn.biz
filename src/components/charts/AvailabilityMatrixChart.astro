@@ -1,0 +1,132 @@
+---
+import type { ServiceAvailability, AvailabilityStatus } from '../../data/types';
+
+interface Props {
+  brandName: string;
+  availability?: ServiceAvailability;
+}
+
+const { brandName, availability } = Astro.props;
+
+const statusMeta: Record<AvailabilityStatus, { label: string; dot: string }> = {
+  supported: { label: 'Supported / 资料支持', dot: '#10B981' },
+  node_dependent: { label: 'Node-Dependent / 视节点', dot: '#F59E0B' },
+  partial: { label: 'Partial / 部分地区', dot: '#F59E0B' },
+  unsupported: { label: 'Unavailable / 不支持', dot: '#EF4444' },
+  unknown: { label: 'Not Tested / 待核实', dot: '#64748B' },
+};
+
+const entries = availability ? Object.entries(availability.services) : [];
+---
+
+<section class="obs-panel" aria-label={`${brandName} AI 与流媒体可用性矩阵`}>
+  <div class="obs-header">
+    <div>
+      <span class="obs-eyebrow">SERVICE AVAILABILITY MATRIX</span>
+      <h3>{brandName} · AI 与流媒体平台解锁资料矩阵</h3>
+    </div>
+    <span class="obs-badge">{availability ? `SOURCE: ${availability.evidenceTier.toUpperCase()}` : 'NOT TESTED'}</span>
+  </div>
+
+  {entries.length > 0 ? (
+    <div class="matrix-grid">
+      {entries.map(([service, status]) => {
+        const meta = statusMeta[status] ?? statusMeta.unknown;
+        return (
+          <div class="matrix-cell">
+            <span class="matrix-service">{service}</span>
+            <span class="matrix-status">
+              <span class="dot" style={`background:${meta.dot};`}></span>
+              {meta.label}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  ) : (
+    <div class="obs-empty">
+      当前品牌未提供统一逐项 AI 与流媒体测试数据，保持中立待核实状态，不自动生成全绿解锁矩阵。
+    </div>
+  )}
+
+  <div class="obs-footer">
+    <span>{availability?.note ?? '平台风控与 IP 属性会动态变化，实际可用性以具体落地节点为准。'}</span>
+    <span class="obs-watermark">FanQiang VPN</span>
+  </div>
+</section>
+
+<style>
+  .obs-panel {
+    background: var(--obs-bg);
+    border: 1px solid var(--obs-border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.4rem;
+    color: var(--obs-text);
+    margin: 1.5rem 0;
+  }
+  .obs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--obs-border);
+  }
+  .obs-eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--obs-muted);
+  }
+  .obs-header h3 { margin: 0.2rem 0 0; font-size: 1.05rem; color: #fff; }
+  .obs-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: var(--obs-surface);
+    border: 1px solid var(--obs-border);
+  }
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 1rem 0;
+  }
+  .matrix-cell {
+    background: var(--obs-surface);
+    border: 1px solid var(--obs-border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .matrix-service { font-weight: 700; font-size: 0.92rem; color: #fff; }
+  .matrix-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--obs-muted);
+  }
+  .matrix-status .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .obs-empty { padding: 1.35rem 0; color: var(--obs-muted); font-size: 0.9rem; }
+  .obs-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--obs-border);
+    font-size: 0.76rem;
+    color: var(--obs-muted);
+  }
+  .obs-watermark { font-family: var(--font-mono); opacity: 0.35; font-weight: 700; color: #fff; }
+  @media (max-width: 700px) {
+    .matrix-grid { grid-template-columns: 1fr; }
+  }
+</style>

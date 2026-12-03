@@ -1,0 +1,71 @@
+---
+import { getPromoLink } from '../config/promotion';
+
+interface Props {
+  brandId: string;
+  label?: string;
+  placement?: string;
+  compact?: boolean;
+}
+
+const { brandId, label, placement = 'default', compact = false } = Astro.props;
+const promo = getPromoLink(brandId);
+---
+
+{promo && (
+  <div class:list={['cta-wrap', { compact }]}>
+    <div class="cta-row">
+      <a
+        href={promo.url}
+        target={promo.target}
+        rel={promo.rel}
+        class="btn btn-primary cta-btn"
+        data-track="affiliate_click"
+        data-brand={brandId}
+        data-placement={placement}
+      >
+        {label ?? `前往 ${promo.brandName} 官网注册`}
+      </a>
+      {promo.promoCodes.length > 0 && (
+        <span class="promo-pill" title={promo.promoCodes[0].discountText}>
+          优惠码：<code class="mono">{promo.promoCodes[0].code}</code>
+        </span>
+      )}
+    </div>
+    {!compact && <p class="cta-disclosure">{promo.disclosure}</p>}
+  </div>
+)}
+
+<style>
+  .cta-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .promo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.42rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-secondary);
+    border: 1px dashed var(--border-strong);
+    font-size: 0.85rem;
+    color: var(--text-primary);
+  }
+  .promo-pill code {
+    font-weight: 700;
+    color: var(--accent-primary);
+  }
+  .cta-disclosure {
+    margin: 0;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+</style>

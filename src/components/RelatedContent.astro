@@ -1,0 +1,58 @@
+---
+interface RelatedLink {
+  title: string;
+  href: string;
+  desc?: string;
+}
+
+interface Props {
+  links: RelatedLink[];
+  title?: string;
+}
+
+const { links, title = '延伸阅读与内部链接' } = Astro.props;
+---
+
+{links.length > 0 && (
+  <section class="related-section">
+    <h2>{title}</h2>
+    <div class="grid-2">
+      {links.map((link) => (
+        <a href={link.href} class="related-card card">
+          <strong>{link.title}</strong>
+          {link.desc && <span>{link.desc}</span>}
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .related-section {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .related-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    text-decoration: none !important;
+    transition: border-color 0.15s ease;
+  }
+  .related-card:hover {
+    border-color: var(--accent-primary);
+  }
+  .related-card strong {
+    color: var(--accent-primary);
+    font-size: 0.96rem;
+  }
+  .related-card span {
+    color: var(--text-muted);
+    font-size: 0.84rem;
+  }
+</style>

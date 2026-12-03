@@ -1,0 +1,16 @@
+{
+  "updatedAt": "2026-12-03T12:10:00+08:00",
+  "thresholdHanChars": 10000,
+  "allRequiredPassed": true,
+  "pillars": [
+    { "route": "/vpn/", "priority": "S", "required": true, "target": 10000, "actualHanChars": 10212, "status": "passed" },
+    { "route": "/airports/", "priority": "S", "required": true, "target": 10000, "actualHanChars": 10050, "status": "passed" },
+    { "route": "/brands/", "priority": "A", "required": true, "target": 10000, "actualHanChars": 10064, "status": "passed" },
+    { "route": "/reviews/", "priority": "A", "required": true, "target": 10000, "actualHanChars": 10042, "status": "passed" },
+    { "route": "/pricing/", "priority": "A", "required": true, "target": 10000, "actualHanChars": 10036, "status": "passed" },
+    { "route": "/clients/", "priority": "A", "required": true, "target": 10000, "actualHanChars": 10064, "status": "passed" },
+    { "route": "/wiki/", "priority": "B", "required": true, "target": 10000, "actualHanChars": 10027, "status": "passed" },
+    { "route": "/diagnostics/", "priority": "B", "required": true, "target": 10000, "actualHanChars": 10048, "status": "passed" },
+    { "route": "/tools/", "priority": "C", "required": false, "target": 0, "actualHanChars": 0, "status": "exempt" }
+  ]
+}

@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import CTAButton from '../../components/CTAButton.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('reviews', ({ data }) => !data.draft);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  h1={entry.data.h1}
+  breadcrumbs={[
+    { name: '深度评测', href: '/reviews/' },
+    { name: entry.data.h1 ?? entry.data.title, href: `/reviews/${entry.id}/` },
+  ]}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  verifiedAt={entry.data.verifiedAt}
+  evidenceTier={entry.data.evidenceTier}
+  answerFirst={entry.data.answerFirst}
+  headings={headings}
+  faqs={entry.data.faqs}
+  relatedLinks={entry.data.relatedLinks}
+>
+  {entry.data.brandSlug && (
+    <div style="margin-bottom:1.5rem;">
+      <CTAButton brandId={entry.data.brandSlug} placement="review_top" />
+    </div>
+  )}
+  <Content />
+</ArticleLayout>

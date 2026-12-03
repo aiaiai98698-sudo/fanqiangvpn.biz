@@ -1,0 +1,123 @@
+---
+interface Props {
+  brandName: string;
+  lineTypes: string[];
+  protocols: string[];
+  accentColor: string;
+}
+
+const { brandName, lineTypes, protocols, accentColor } = Astro.props;
+---
+
+<section class="obs-panel" aria-label={`${brandName} 网络路径拓扑示意`}>
+  <div class="obs-header">
+    <div>
+      <span class="obs-eyebrow">NETWORK PATH OBSERVATORY · CONCEPTUAL ARCHITECTURE</span>
+      <h3>{brandName} · 传输路径与线路架构示意</h3>
+    </div>
+    <span class="obs-badge">概念架构示意（基于资料参数）</span>
+  </div>
+
+  <div class="topology-flow">
+    <div class="topo-node">
+      <small>CLIENT</small>
+      <strong>用户终端设备</strong>
+      <span>{protocols.join(' / ')}</span>
+    </div>
+    <div class="topo-link">加密隧道</div>
+    <div class="topo-node">
+      <small>INGRESS</small>
+      <strong>国内入口节点</strong>
+      <span>多线 BGP 调度接入</span>
+    </div>
+    <div class="topo-link dedicated" style={`border-color:${accentColor}; color:#fff;`}>
+      {lineTypes[0] ?? '专线通道'}
+    </div>
+    <div class="topo-node">
+      <small>EGRESS</small>
+      <strong>海外落地出口</strong>
+      <span>香港 / 日本 / 新加坡 / 美国</span>
+    </div>
+    <div class="topo-link">目标访问</div>
+    <div class="topo-node">
+      <small>SERVICES</small>
+      <strong>AI 与流媒体 / Web</strong>
+      <span>ChatGPT · Netflix · 跨区服务</span>
+    </div>
+  </div>
+
+  <div class="obs-footer">
+    <span>说明：本图为基于品牌公开线路类型与协议资料的概念拓扑示意，未虚构具体机房 IP 或上游供应商。</span>
+    <span class="obs-watermark">FanQiang VPN</span>
+  </div>
+</section>
+
+<style>
+  .obs-panel {
+    background: var(--obs-bg);
+    border: 1px solid var(--obs-border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.4rem;
+    color: var(--obs-text);
+    margin: 1.5rem 0;
+  }
+  .obs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--obs-border);
+  }
+  .obs-eyebrow { display: block; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--obs-muted); }
+  .obs-header h3 { margin: 0.2rem 0 0; font-size: 1.05rem; color: #fff; }
+  .obs-badge { font-family: var(--font-mono); font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--obs-surface); border: 1px solid var(--obs-border); }
+  .topology-flow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 1.35rem 0;
+    overflow-x: auto;
+  }
+  .topo-node {
+    min-width: 150px;
+    flex: 1;
+    background: var(--obs-surface);
+    border: 1px solid var(--obs-border);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .topo-node small { font-family: var(--font-mono); font-size: 0.68rem; color: var(--obs-muted); }
+  .topo-node strong { font-size: 0.9rem; color: #fff; }
+  .topo-node span { font-size: 0.76rem; color: var(--obs-muted); }
+  .topo-link {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--obs-muted);
+    padding: 0.25rem 0.55rem;
+    border-bottom: 2px dashed var(--obs-border);
+    white-space: nowrap;
+  }
+  .topo-link.dedicated {
+    border-bottom-style: solid;
+    border-bottom-width: 3px;
+    font-weight: 700;
+  }
+  .obs-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--obs-border);
+    font-size: 0.76rem;
+    color: var(--obs-muted);
+  }
+  .obs-watermark { font-family: var(--font-mono); opacity: 0.35; font-weight: 700; color: #fff; }
+</style>

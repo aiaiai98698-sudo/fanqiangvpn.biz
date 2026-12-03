@@ -1,0 +1,25 @@
+{
+  "updatedAt": "2026-12-03T13:49:15+08:00",
+  "status": "verified",
+  "totalPages": 100,
+  "indexableCandidates": 99,
+  "internalEdges": 6021,
+  "externalEdges": 387,
+  "brokenLinks": 0,
+  "brokenFragments": 0,
+  "orphans": 0,
+  "noSemanticInbound": 0,
+  "unreachable": 0,
+  "depthOver3": 0,
+  "depthDeficits": 0,
+  "modifiedFiles": [
+    "scripts/audit-site-content-links.mjs",
+    "src/pages/brands/[slug].astro",
+    "src/pages/compare/index.astro",
+    "src/content/compare/guangsuyun-vs-weituyun.md",
+    "src/content/compare/guangsuyun-vs-yinxingren.md",
+    "src/content/reviews/weituyun.md",
+    "src/content/reviews/yinxingren.md",
+    "src/content/reviews/u1s1.md"
+  ]
+}

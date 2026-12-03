@@ -1,0 +1,16 @@
+{
+  "updatedAt": "2026-12-03",
+  "volumeStatus": "待验证",
+  "keywords": [
+    { "keyword": "便宜机场", "intent": "commercial", "targetUrl": "/pricing/monthly/", "priority": "P0", "stage": "decision" },
+    { "keyword": "月付机场", "intent": "commercial", "targetUrl": "/pricing/monthly/", "priority": "P0", "stage": "decision" },
+    { "keyword": "年付机场", "intent": "commercial", "targetUrl": "/pricing/annual/", "priority": "P0", "stage": "decision" },
+    { "keyword": "不限时机场", "intent": "commercial", "targetUrl": "/pricing/onetime/", "priority": "P0", "stage": "decision" },
+    { "keyword": "永久流量套餐", "intent": "commercial", "targetUrl": "/pricing/onetime/", "priority": "P1", "stage": "decision" },
+    { "keyword": "大流量机场", "intent": "commercial", "targetUrl": "/airports/da-liuliang/", "priority": "P1", "stage": "decision" },
+    { "keyword": "AI办公机场", "intent": "commercial", "targetUrl": "/airports/ai-unlock/", "priority": "P0", "stage": "decision" },
+    { "keyword": "流媒体解锁机场", "intent": "commercial", "targetUrl": "/airports/streaming/", "priority": "P0", "stage": "decision" },
+    { "keyword": "机场价格对比", "intent": "commercial", "targetUrl": "/pricing/", "priority": "P0", "stage": "decision" },
+    { "keyword": "每GB流量成本", "intent": "informational_commercial", "targetUrl": "/tools/cost-per-gb/", "priority": "P1", "stage": "decision" }
+  ]
+}

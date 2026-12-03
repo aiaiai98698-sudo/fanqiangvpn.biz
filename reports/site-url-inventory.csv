@@ -1,0 +1,103 @@
+route,pageType,title,h1,canonical,effectiveHan,minHan,inboundAll,inboundContentOrHub,outboundAll,clickDepth
+/404.html,error,页面未找到 (404) | 翻墙VPN (FanQiang VPN),未找到您访问的页面,https://fanqiangvpn.biz/404/,58,0,0,0,16,unreachable
+/about/,trust_or_methodology,关于我们、编辑准则与商业披露 | 翻墙VPN (FanQiang VPN),关于 翻墙VPN (FanQiang VPN),https://fanqiangvpn.biz/about/,666,0,102,102,16,1
+/airports/ai-unlock/,topic_or_article,2026 AI 办公与流媒体解锁机场指南：ChatGPT、Claude、Gemini 与 Netflix | 翻墙VPN (FanQiang VPN),AI 工具与流媒体解锁指南：为什么节点 IP 属性决定你的可用性？,https://fanqiangvpn.biz/airports/ai-unlock/,10030,10000,3,3,17,2
+/airports/,pillar_or_hub,2026 机场推荐与消费决策中心 — 稳定、性价比、AI与流媒体选型 | 翻墙VPN (FanQiang VPN),2026 机场推荐与场景化选型指南,https://fanqiangvpn.biz/airports/,11329,10000,102,102,24,1
+/airports/xingjiabi/,topic_or_article,2026 性价比机场推荐：如何用每GB成本与流量周期选出真正划算的方案？ | 翻墙VPN (FanQiang VPN),性价比机场选购指南：跳出“低价陷阱”，科学核算每 GB 真实成本,https://fanqiangvpn.biz/airports/xingjiabi/,10005,10000,3,3,17,2
+/brands/bianyuanjiedian/,brand_entity,边缘节点 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),边缘节点 品牌档案,https://fanqiangvpn.biz/brands/bianyuanjiedian/,1064,0,2,2,16,2
+/brands/dalaoyun/,brand_entity,大佬云 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),大佬云 品牌档案,https://fanqiangvpn.biz/brands/dalaoyun/,1164,0,29,29,17,1
+/brands/ermaoyun/,brand_entity,二猫云 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),二猫云 品牌档案,https://fanqiangvpn.biz/brands/ermaoyun/,1089,0,6,6,16,2
+/brands/feimaoyun/,brand_entity,飞猫云 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),飞猫云 品牌档案,https://fanqiangvpn.biz/brands/feimaoyun/,1298,0,9,9,18,1
+/brands/firefly/,brand_entity,Firefly 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),Firefly (萤火虫) 品牌档案,https://fanqiangvpn.biz/brands/firefly/,1091,0,6,6,16,2
+/brands/guangnianti/,brand_entity,光年梯 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),光年梯 品牌档案,https://fanqiangvpn.biz/brands/guangnianti/,1017,0,26,26,16,2
+/brands/guangsuyun/,brand_entity,光速云 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),光速云 品牌档案,https://fanqiangvpn.biz/brands/guangsuyun/,1569,0,34,34,20,1
+/brands/huanqiuti/,brand_entity,环球梯 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),环球梯 品牌档案,https://fanqiangvpn.biz/brands/huanqiuti/,1009,0,2,2,16,2
+/brands/,pillar_or_hub,机场品牌数据库（全部33家）— 套餐、线路、优惠码与数据状态检索 | 翻墙VPN (FanQiang VPN),33 家机场品牌数据库：实体档案、证据分级与商业格局全景,https://fanqiangvpn.biz/brands/,13326,10000,102,102,50,1
+/brands/jilianyun/,brand_entity,极连云 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),极连云 品牌档案,https://fanqiangvpn.biz/brands/jilianyun/,1024,0,2,2,16,2
+/brands/kexinyun/,brand_entity,可信云 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),可信云 品牌档案,https://fanqiangvpn.biz/brands/kexinyun/,1000,0,2,2,16,2
+/brands/kuaili/,brand_entity,快狸 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),快狸 品牌档案,https://fanqiangvpn.biz/brands/kuaili/,1115,0,29,29,16,2
+/brands/langwang/,brand_entity,浪网 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),浪网 品牌档案,https://fanqiangvpn.biz/brands/langwang/,1026,0,2,2,16,2
+/brands/lingdongyun/,brand_entity,灵动云 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),灵动云 品牌档案,https://fanqiangvpn.biz/brands/lingdongyun/,1087,0,2,2,16,2
+/brands/lingmao/,brand_entity,灵猫网络 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),灵猫网络 品牌档案,https://fanqiangvpn.biz/brands/lingmao/,1128,0,4,4,16,2
+/brands/liulianyun/,brand_entity,榴莲云 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),榴莲云 品牌档案,https://fanqiangvpn.biz/brands/liulianyun/,1041,0,2,2,16,2
+/brands/muguang/,brand_entity,暮光加速 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),暮光加速 品牌档案,https://fanqiangvpn.biz/brands/muguang/,1256,0,8,8,18,1
+/brands/quanqiuyun/,brand_entity,全球云 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),全球云 品牌档案,https://fanqiangvpn.biz/brands/quanqiuyun/,1078,0,5,5,16,2
+/brands/shandianshu/,brand_entity,闪电鼠 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),闪电鼠 品牌档案,https://fanqiangvpn.biz/brands/shandianshu/,1016,0,2,2,16,2
+/brands/shanyue/,brand_entity,闪跃 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),闪跃 品牌档案,https://fanqiangvpn.biz/brands/shanyue/,1061,0,4,4,16,2
+/brands/shenxing/,brand_entity,神行加速 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),神行加速 品牌档案,https://fanqiangvpn.biz/brands/shenxing/,1028,0,2,2,16,2
+/brands/sogoyun/,brand_entity,SOGO云 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),SOGO云 品牌档案,https://fanqiangvpn.biz/brands/sogoyun/,1065,0,5,5,16,2
+/brands/sujie/,brand_entity,速界 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),速界 品牌档案,https://fanqiangvpn.biz/brands/sujie/,1032,0,26,26,16,2
+/brands/tiziyun/,brand_entity,梯子云 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),梯子云 品牌档案,https://fanqiangvpn.biz/brands/tiziyun/,1046,0,2,2,16,2
+/brands/u1s1/,brand_entity,U1S1 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),U1S1 品牌档案,https://fanqiangvpn.biz/brands/u1s1/,1102,0,5,5,17,2
+/brands/weifeng/,brand_entity,微风网络 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),微风网络 品牌档案,https://fanqiangvpn.biz/brands/weifeng/,1156,0,8,8,17,1
+/brands/weituyun/,brand_entity,唯兔云 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),唯兔云 品牌档案,https://fanqiangvpn.biz/brands/weituyun/,1189,0,7,7,18,2
+/brands/wuyou/,brand_entity,无忧链接 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),无忧链接 品牌档案,https://fanqiangvpn.biz/brands/wuyou/,1150,0,6,6,16,2
+/brands/xiaoming/,brand_entity,小明 Cloud 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),小明 Cloud 品牌档案,https://fanqiangvpn.biz/brands/xiaoming/,1049,0,29,29,16,2
+/brands/xingdaomeng/,brand_entity,星岛梦 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),星岛梦 品牌档案,https://fanqiangvpn.biz/brands/xingdaomeng/,1154,0,9,9,17,1
+/brands/yifanyun/,brand_entity,一翻云 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),一翻云 品牌档案,https://fanqiangvpn.biz/brands/yifanyun/,1047,0,5,5,16,2
+/brands/yinxingren/,brand_entity,隐形人 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),隐形人 品牌档案,https://fanqiangvpn.biz/brands/yinxingren/,1286,0,6,6,18,2
+/brands/yunjiexian/,brand_entity,云界线 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),云界线 品牌档案,https://fanqiangvpn.biz/brands/yunjiexian/,1052,0,2,2,16,2
+/brands/yuzhouyun/,brand_entity,宇宙云 品牌档案、套餐价格与数据核实 | 翻墙VPN (FanQiang VPN),宇宙云 品牌档案,https://fanqiangvpn.biz/brands/yuzhouyun/,1082,0,2,2,16,2
+/clients/clash-meta-for-android/,client_entity,Clash Meta for Android 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),Clash Meta for Android — 档案与配置要点,https://fanqiangvpn.biz/clients/clash-meta-for-android/,796,0,2,2,27,2
+/clients/clash-mi/,client_entity,Clash Mi 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),Clash Mi — 档案与配置要点,https://fanqiangvpn.biz/clients/clash-mi/,822,0,2,2,27,2
+/clients/clash-nyanpasu/,client_entity,Clash Nyanpasu 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),Clash Nyanpasu — 档案与配置要点,https://fanqiangvpn.biz/clients/clash-nyanpasu/,870,0,2,2,27,2
+/clients/clash-verge-rev/,client_entity,Clash Verge Rev 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),Clash Verge Rev — 档案与配置要点,https://fanqiangvpn.biz/clients/clash-verge-rev/,900,0,7,7,27,2
+/clients/flclash/,client_entity,FlClash 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),FlClash — 档案与配置要点,https://fanqiangvpn.biz/clients/flclash/,896,0,3,3,27,2
+/clients/hiddify/,client_entity,Hiddify 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),Hiddify — 档案与配置要点,https://fanqiangvpn.biz/clients/hiddify/,895,0,2,2,27,2
+/clients/homeproxy/,client_entity,HomeProxy 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),HomeProxy — 档案与配置要点,https://fanqiangvpn.biz/clients/homeproxy/,787,0,3,3,27,2
+/clients/,pillar_or_hub,六大平台代理客户端下载与配置中心 — Windows / Android / iOS / macOS / Linux / OpenWrt | 翻墙VPN (FanQiang VPN),六大平台第三方代理客户端中心：内核演进、平台差异与安全配置指南,https://fanqiangvpn.biz/clients/,12366,10000,102,102,41,1
+/clients/karing/,client_entity,Karing 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),Karing — 档案与配置要点,https://fanqiangvpn.biz/clients/karing/,862,0,2,2,27,2
+/clients/mihomo-party/,client_entity,Mihomo Party 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),Mihomo Party — 档案与配置要点,https://fanqiangvpn.biz/clients/mihomo-party/,849,0,3,3,27,2
+/clients/nekobox/,client_entity,NekoBox for Android 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),NekoBox for Android — 档案与配置要点,https://fanqiangvpn.biz/clients/nekobox/,839,0,2,2,27,2
+/clients/nikki/,client_entity,Nikki 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),Nikki — 档案与配置要点,https://fanqiangvpn.biz/clients/nikki/,795,0,3,3,27,2
+/clients/oneclick/,client_entity,OneClick 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),OneClick — 档案与配置要点,https://fanqiangvpn.biz/clients/oneclick/,799,0,2,2,27,2
+/clients/openclash/,client_entity,OpenClash 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),OpenClash — 档案与配置要点,https://fanqiangvpn.biz/clients/openclash/,813,0,3,3,27,2
+/clients/passwall2/,client_entity,PassWall2 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),PassWall2 — 档案与配置要点,https://fanqiangvpn.biz/clients/passwall2/,819,0,3,3,27,2
+/clients/potatso/,client_entity,Potatso 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),Potatso — 档案与配置要点,https://fanqiangvpn.biz/clients/potatso/,818,0,2,2,27,2
+/clients/quantumult-x/,client_entity,Quantumult X（圈 X） 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),Quantumult X（圈 X） — 档案与配置要点,https://fanqiangvpn.biz/clients/quantumult-x/,850,0,2,2,27,2
+/clients/shadowrocket/,client_entity,Shadowrocket（小火箭） 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),Shadowrocket（小火箭） — 档案与配置要点,https://fanqiangvpn.biz/clients/shadowrocket/,890,0,3,3,27,2
+/clients/sing-box/,client_entity,sing-box 官方客户端 (SFA / SFI / SFM) 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),sing-box 官方客户端 (SFA / SFI / SFM) — 档案与配置要点,https://fanqiangvpn.biz/clients/sing-box/,884,0,2,2,27,2
+/clients/stash/,client_entity,Stash 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),Stash — 档案与配置要点,https://fanqiangvpn.biz/clients/stash/,817,0,2,2,27,2
+/clients/streisand/,client_entity,Streisand 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),Streisand — 档案与配置要点,https://fanqiangvpn.biz/clients/streisand/,810,0,2,2,27,2
+/clients/surge/,client_entity,Surge 5 / Surge Mac 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),Surge 5 / Surge Mac — 档案与配置要点,https://fanqiangvpn.biz/clients/surge/,848,0,2,2,27,2
+/clients/v2raya/,client_entity,v2rayA 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),v2rayA — 档案与配置要点,https://fanqiangvpn.biz/clients/v2raya/,861,0,2,2,27,2
+/clients/v2rayn/,client_entity,v2rayN 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),v2rayN — 档案与配置要点,https://fanqiangvpn.biz/clients/v2rayn/,898,0,3,3,27,2
+/clients/v2rayng/,client_entity,v2rayNG 档案、配置要点、支持协议与官方来源 | 翻墙VPN (FanQiang VPN),v2rayNG — 档案与配置要点,https://fanqiangvpn.biz/clients/v2rayng/,814,0,2,2,27,2
+/compare/guangsuyun-vs-feimaoyun/,brand_comparison,光速云 vs 飞猫云 2026 深度横向对比：第三方开源订阅与专属客户端怎么选？ | 翻墙VPN (FanQiang VPN),光速云 vs 飞猫云深度对比：生态自由度、学生年付门槛与使用边界,https://fanqiangvpn.biz/compare/guangsuyun-vs-feimaoyun/,10038,10000,3,3,18,2
+/compare/guangsuyun-vs-muguang/,brand_comparison,光速云 vs 暮光加速 2026 深度横向对比：套餐、专线架构、客户端与每GB成本 | 翻墙VPN (FanQiang VPN),光速云 vs 暮光加速同口径对比：主力专线梯队到底差在哪里？,https://fanqiangvpn.biz/compare/guangsuyun-vs-muguang/,10053,10000,3,3,18,2
+/compare/guangsuyun-vs-weituyun/,brand_comparison,光速云 vs 唯兔云 2026 深度横向对比：套餐、协议、不限时包与每GB成本 | 翻墙VPN (FanQiang VPN),光速云 vs 唯兔云同口径对比：VLESS 专线主力与 Trojan 不限设备怎么选？,https://fanqiangvpn.biz/compare/guangsuyun-vs-weituyun/,10014,10000,4,4,25,2
+/compare/guangsuyun-vs-yinxingren/,brand_comparison,光速云 vs 隐形人 2026 深度横向对比：通用第三方订阅 vs 专属客户端专线 | 翻墙VPN (FanQiang VPN),光速云 vs 隐形人同口径对比：开放通用客户端生态还是全平台专属客户端？,https://fanqiangvpn.biz/compare/guangsuyun-vs-yinxingren/,10020,10000,4,4,23,2
+/compare/,hub,机场品牌横向比较中心 — 同口径套餐、线路与客户端差异对比 | 翻墙VPN (FanQiang VPN),机场品牌深度横向比较,https://fanqiangvpn.biz/compare/,1056,0,6,6,21,2
+/diagnostics/ai-region-block/,topic_or_article,ChatGPT、Claude 与 Gemini 提示区域限制或不可用怎么解决？ | 翻墙VPN (FanQiang VPN),AI 平台区域限制与 Cloudflare 拦截诊断：节点地区、IP 纯净度与分流策略,https://fanqiangvpn.biz/diagnostics/ai-region-block/,10004,10000,4,4,17,2
+/diagnostics/dns-leak-and-fake-ip/,topic_or_article,2026 DNS 泄漏排查与 Fake-IP vs Redir-Host 模式选择完整指南 | 翻墙VPN (FanQiang VPN),DNS 泄漏排查与 Fake-IP vs Redir-Host 原理深度对比：彻底解决解析污染与分流失效,https://fanqiangvpn.biz/diagnostics/dns-leak-and-fake-ip/,10012,10000,31,31,19,2
+/diagnostics/,pillar_or_hub,网络诊断与风险情报中心 — 订阅异常、节点超时与机场避坑 | 翻墙VPN (FanQiang VPN),网络诊断与风险情报中心：分层排障逻辑、AI风控与消费避坑,https://fanqiangvpn.biz/diagnostics/,10922,10000,102,102,19,1
+/diagnostics/subscription-failed/,topic_or_article,机场订阅更新失败、节点全超时怎么办？系统化故障排查指南 | 翻墙VPN (FanQiang VPN),订阅更新失败与节点连接超时排查：从系统时间、DNS 到 TUN 模式的 5 步诊断,https://fanqiangvpn.biz/diagnostics/subscription-failed/,10034,10000,31,31,18,2
+/,home,翻墙VPN (FanQiang VPN) — VPN指南、33家机场数据库与消费决策平台,看懂网络，选对服务：VPN 指南 × 机场研究数据库,https://fanqiangvpn.biz/,1695,0,102,101,22,0
+/methodology/,trust_or_methodology,评测方法论、证据分级与同口径比价规则 | 翻墙VPN (FanQiang VPN),评测方法论与证据分级标准,https://fanqiangvpn.biz/methodology/,413,0,102,102,17,1
+/pricing/annual/,topic_or_article,年付机场套餐价格排行榜 — 年付总价、折算月价与流量周期区分 | 翻墙VPN (FanQiang VPN),年付机场套餐价格排行榜,https://fanqiangvpn.biz/pricing/annual/,10013,10000,8,8,37,2
+/pricing/,pillar_or_hub,机场套餐价格与每GB成本对比中心 — 月付 / 年付 / 一次性不限时 | 翻墙VPN (FanQiang VPN),机场套餐价格与每 GB 成本对比：计费周期经济学与客观核算,https://fanqiangvpn.biz/pricing/,10705,10000,102,102,27,1
+/pricing/monthly/,topic_or_article,月付机场套餐价格排行榜 — 2026在售月付方案与每GB成本 | 翻墙VPN (FanQiang VPN),月付机场套餐价格排行榜,https://fanqiangvpn.biz/pricing/monthly/,10036,10000,7,7,36,2
+/pricing/onetime/,topic_or_article,不限时/一次性流量套餐排行榜 — 价格、总流量与每GB成本 | 翻墙VPN (FanQiang VPN),一次性不限时流量套餐排行榜,https://fanqiangvpn.biz/pricing/onetime/,10020,10000,7,7,31,2
+/reviews/dalaoyun/,brand_review,2026 大佬云评测：年付约5.6元/月60GB定位、双客户端支持与资料缺口 | 翻墙VPN (FanQiang VPN),大佬云深度评测：极低预算年付档的特征与同类品牌横向比较,https://fanqiangvpn.biz/reviews/dalaoyun/,10051,10000,3,3,18,2
+/reviews/feimaoyun/,brand_review,2026 飞猫云评测：专属客户端免配置体验、学生版84元/年与局限性分析 | 翻墙VPN (FanQiang VPN),飞猫云深度评测：主打“下载登录即用”的新手向机场适合谁？,https://fanqiangvpn.biz/reviews/feimaoyun/,10352,10000,6,6,18,2
+/reviews/guangsuyun/,brand_review,2026 光速云机场深度评测：7档套餐拆解、IEPL/IPLC专线、折扣条款与适用边界 | 翻墙VPN (FanQiang VPN),光速云深度评测：2020年老牌综合机场的套餐矩阵、专线架构与客观边界,https://fanqiangvpn.biz/reviews/guangsuyun/,10113,10000,102,102,19,1
+/reviews/,pillar_or_hub,机场品牌深度评测中心 — 光速云旗舰评测与重点品牌独立分析 | 翻墙VPN (FanQiang VPN),机场品牌深度评测中心：评测方法论、前六名综述与证据边界,https://fanqiangvpn.biz/reviews/,10988,10000,102,102,26,1
+/reviews/muguang/,brand_review,2026 暮光加速评测：BGP 智能调度、全平台覆盖与9档套餐成本分析 | 翻墙VPN (FanQiang VPN),暮光加速深度评测：多周期大流量梯度与 BGP 专线的客观评估,https://fanqiangvpn.biz/reviews/muguang/,10517,10000,5,5,17,2
+/reviews/u1s1/,brand_review,2026 U1S1 评测：IPLC 专线大流量月付梯度、不限设备与历史冲突核验 | 翻墙VPN (FanQiang VPN),U1S1 深度评测：大流量月付最低 ¥0.12/GB 与不限设备的 IPLC 专线靠谱吗？,https://fanqiangvpn.biz/reviews/u1s1/,10026,10000,4,4,25,2
+/reviews/weifeng/,brand_review,2026 微风网络评测：IEPL+VLESS 架构、乘风200GB月付与旧摘要冲突核查 | 翻墙VPN (FanQiang VPN),微风网络深度评测：27元/200GB 月付表现与历史价格记录核实,https://fanqiangvpn.biz/reviews/weifeng/,10065,10000,3,3,19,2
+/reviews/weituyun/,brand_review,2026 唯兔云深度评测：Trojan + IPLC 专线、10 档套餐与不限设备解析 | 翻墙VPN (FanQiang VPN),唯兔云深度评测：1 倍流量不限设备的 Trojan IPLC 专线值得买吗？,https://fanqiangvpn.biz/reviews/weituyun/,10023,10000,5,5,23,2
+/reviews/xingdaomeng/,brand_review,2026 星岛梦评测：2020年运营、不限设备与9档多周期套餐全解析 | 翻墙VPN (FanQiang VPN),星岛梦深度评测：IEPL 1倍流量、不限设备与永久不限时套餐性价比,https://fanqiangvpn.biz/reviews/xingdaomeng/,10032,10000,3,3,18,2
+/reviews/yinxingren/,brand_review,2026 隐形人评测：企业级 IPLC 专属客户端、9 档套餐与局限性剖析 | 翻墙VPN (FanQiang VPN),隐形人深度评测：全平台专属客户端“下载登录即用”究竟适合谁？,https://fanqiangvpn.biz/reviews/yinxingren/,10031,10000,4,4,22,2
+/search/,utility,站内全文检索 — 搜索品牌、套餐、客户端与网络百科 | 翻墙VPN (FanQiang VPN),站内全文检索,https://fanqiangvpn.biz/search/,26,0,102,102,16,1
+/sitemap/,utility,HTML 网站地图 — 全站专题、33家品牌与客户端索引 | 翻墙VPN (FanQiang VPN),HTML 网站地图,https://fanqiangvpn.biz/sitemap/,685,0,102,102,96,1
+/tools/,utility,交互式消费决策工具 — 预算匹配、每GB成本、不限时估算与品牌横向比较 | 翻墙VPN (FanQiang VPN),消费决策与成本计算工具箱,https://fanqiangvpn.biz/tools/,382,0,102,102,16,1
+/vpn/,pillar_or_hub,VPN 指南与翻墙VPN选购百科 — 原理、免费与付费区别、隐私边界,VPN 指南：原理、类型、安全与选购逻辑,https://fanqiangvpn.biz/vpn/,11022,10000,102,102,22,1
+/vpn/mianfei-vpn/,topic_or_article,免费 VPN 安全吗？深度解析免费翻墙软件的盈利模式、隐私风险与低成本替代 | 翻墙VPN (FanQiang VPN),免费 VPN 的真实代价：为什么看似“免费”的代理工具往往最贵？,https://fanqiangvpn.biz/vpn/mianfei-vpn/,10019,10000,3,3,17,2
+/vpn/openwrt-soft-router/,topic_or_article,2026 OpenWrt 软路由透明代理配置指南：OpenClash、PassWall2 与 Nikki 选型实操 | 翻墙VPN (FanQiang VPN),OpenWrt 软路由透明代理完整指南：从旁路由组网到 OpenClash / PassWall2 / Nikki 实操,https://fanqiangvpn.biz/vpn/openwrt-soft-router/,10023,10000,30,30,20,2
+/vpn/vpn-tuijian/,topic_or_article,2026 VPN推荐：如何根据设备、预算与使用场景挑选可靠的翻墙VPN？,2026 VPN 推荐指南：从商业 VPN 到专线机场的理性选型逻辑,https://fanqiangvpn.biz/vpn/vpn-tuijian/,10030,10000,2,2,17,2
+/vpn/vpn-vs-jichang/,topic_or_article,VPN 与机场有什么区别？2026 原理、价格、隐私与客户端深度对比 | 翻墙VPN (FanQiang VPN),VPN 与机场的本质区别：为什么不能把代理订阅和传统 VPN 混为一谈？,https://fanqiangvpn.biz/vpn/vpn-vs-jichang/,10039,10000,102,3,17,1
+/wiki/clash-verge-rev-vs-flclash/,topic_or_article,2026 桌面端代理客户端对比：Clash Verge Rev、FlClash 与 v2rayN 怎么选？ | 翻墙VPN (FanQiang VPN),Clash Verge Rev、FlClash 与 v2rayN 深度对比：2026 桌面代理客户端选型指南,https://fanqiangvpn.biz/wiki/clash-verge-rev-vs-flclash/,10029,10000,31,31,20,2
+/wiki/iepl-vs-iplc/,topic_or_article,IEPL 专线与 IPLC 专线有什么区别？2026 跨境网络传输架构百科 | 翻墙VPN (FanQiang VPN),IEPL 与 IPLC 专线技术百科：从二层内网专线到 BGP 中转的完整解析,https://fanqiangvpn.biz/wiki/iepl-vs-iplc/,10001,10000,8,8,17,2
+/wiki/,pillar_or_hub,网络技术与协议百科 — IEPL/IPLC 专线、VLESS/Trojan 协议与性能指标 | 翻墙VPN (FanQiang VPN),网络技术与协议百科：从专线路由、加密协议到 IP 属性与性能指标,https://fanqiangvpn.biz/wiki/,10980,10000,102,102,20,1
+/wiki/network-metrics/,topic_or_article,Mbps 与 MB/s 换算、延迟 ms、抖动与流量倍率：网络性能指标百科 | 翻墙VPN (FanQiang VPN),看懂机场测速图：Mbps 与 MB/s 的 8 倍换算、延迟、抖动与流量倍率,https://fanqiangvpn.biz/wiki/network-metrics/,10040,10000,3,3,17,2
+/wiki/vless-vs-trojan/,topic_or_article,VLESS、Trojan、Shadowsocks 与 Hysteria 2 协议深度对比 | 翻墙VPN (FanQiang VPN),代理协议百科：VLESS、Trojan、Shadowsocks 与 Hysteria 2 有什么区别？,https://fanqiangvpn.biz/wiki/vless-vs-trojan/,10020,10000,31,31,17,2

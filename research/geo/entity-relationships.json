@@ -1,0 +1,9 @@
+{
+  "relationships": [
+    { "from": "brand:guangsuyun", "relation": "uses_protocol", "to": "protocol:vless" },
+    { "from": "brand:guangsuyun", "relation": "uses_line", "to": "network:iepl" },
+    { "from": "brand:guangsuyun", "relation": "uses_line", "to": "network:iplc" },
+    { "from": "brand:guangsuyun", "relation": "compatible_with", "to": "client:clash-verge-rev" },
+    { "from": "brand:guangsuyun", "relation": "compatible_with", "to": "client:shadowrocket" }
+  ]
+}

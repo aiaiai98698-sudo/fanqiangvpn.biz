@@ -1,0 +1,79 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ArticleTOC from '../../components/ArticleTOC.astro';
+import FAQ from '../../components/FAQ.astro';
+import RelatedContent from '../../components/RelatedContent.astro';
+import DataStatus from '../../components/DataStatus.astro';
+import { getAllActivePlans } from '../../data/brands';
+import { getCostPerGb, getMonthlyEquivalent, formatTrafficPeriod } from '../../utils/pricing';
+import { PROMOTION_LINKS } from '../../config/promotion';
+
+const plans = getAllActivePlans(false)
+  .filter((p) => p.billingCycle === 'annual')
+  .sort((a, b) => a.priceCny - b.priceCny);
+
+const entry = await getEntry('pillars', 'pricing-annual');
+const rendered = entry ? await render(entry) : null;
+const Content = rendered?.Content;
+const headings = rendered?.headings ?? [];
+---
+
+<BaseLayout
+  title="年付机场套餐价格排行榜 — 年付总价、折算月价与流量周期区分"
+  description="汇总在售年付机场套餐，明确区分“按年一次支付的折算月价”与“每月重置 vs 全年总量”条款。"
+>
+  <div class="container">
+    <Breadcrumb items={[
+      { name: '价格与对比', href: '/pricing/' },
+      { name: '年付套餐排行', href: '/pricing/annual/' },
+    ]} />
+    <h1>年付机场套餐价格排行榜</h1>
+    <p style="color:var(--text-secondary);">重要提示：下表“折算月价”仅用于成本对比（年付实付 ÷ 12），实际需一次性支付全年金额；同时请留意流量周期是“每月重置”还是“全年总量”。</p>
+    <div class="table-wrap" style="margin-top:1.25rem;">
+      <table class="data-table">
+        <thead><tr><th>品牌</th><th>套餐名称</th><th>年付实付</th><th>折算月价</th><th>流量额度</th><th>流量周期</th><th>理论每GB成本</th><th>注册</th></tr></thead>
+        <tbody class="mono">
+          {plans.map((p) => {
+            const eq = getMonthlyEquivalent(p);
+            const perGb = getCostPerGb(p);
+            const promo = PROMOTION_LINKS[p.brandId];
+            return (
+              <tr>
+                <td style="font-family:var(--font-sans); font-weight:700;"><a href={`/brands/${p.brandSlug}/`}>{p.brandName}</a></td>
+                <td style="font-family:var(--font-sans);">{p.name}</td>
+                <td>¥{p.priceCny}/年</td>
+                <td>{eq !== null ? `¥${eq}/月` : '—'}</td>
+                <td>{p.trafficGb ?? '—'} GB</td>
+                <td style="font-family:var(--font-sans);">{formatTrafficPeriod(p.trafficPeriod)}</td>
+                <td>{perGb !== null ? `¥${perGb}` : '—'}</td>
+                <td style="font-family:var(--font-sans);">{promo && <a href={promo.url} target="_blank" rel="nofollow sponsored noopener">官网</a>}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    {entry && Content && (
+      <section style="margin-top:2.5rem;">
+        <DataStatus
+          tier={entry.data.evidenceTier}
+          updatedAt={entry.data.updatedAt}
+          verifiedAt={entry.data.verifiedAt}
+        />
+        <div class="answer-first" style="margin-top:1rem; padding:1rem 1.25rem; border-left:3px solid var(--accent); background:var(--bg-soft); border-radius:6px;">
+          <p style="margin:0; color:var(--text-primary);">{entry.data.answerFirst}</p>
+        </div>
+        <div class="article-grid" style="margin-top:1.75rem;">
+          <div class="prose" data-topic-content>
+            <Content />
+          </div>
+          <ArticleTOC headings={headings} />
+        </div>
+        {entry.data.faqs.length > 0 && <FAQ items={entry.data.faqs} />}
+        {entry.data.relatedLinks.length > 0 && <RelatedContent links={entry.data.relatedLinks} />}
+      </section>
+    )}
+  </div>
+</BaseLayout>

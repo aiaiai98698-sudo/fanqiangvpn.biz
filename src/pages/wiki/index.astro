@@ -1,0 +1,127 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import PillarBodySection from '../../components/PillarBodySection.astro';
+import { PROTOCOLS } from '../../data/protocols';
+import { NETWORK_LINES } from '../../data/networks';
+import { SITE } from '../../config/site';
+
+const wikiArticles = await getCollection('wiki', ({ data }) => !data.draft);
+const pillar = await getEntry('pillars', 'wiki');
+if (!pillar) throw new Error('Missing src/content/pillars/wiki.md');
+const { Content, headings } = await render(pillar);
+
+const canonicalUrl = `${SITE.domain}/wiki/`;
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE.domain },
+      { '@type': 'ListItem', position: 2, name: '网络百科', item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: pillar.data.h1 ?? pillar.data.title,
+    description: pillar.data.description,
+    datePublished: pillar.data.publishedAt,
+    dateModified: pillar.data.updatedAt,
+    mainEntityOfPage: canonicalUrl,
+  },
+];
+if (pillar.data.faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: pillar.data.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={pillar.data.title}
+  description={pillar.data.description}
+  ogType="article"
+  publishedAt={pillar.data.publishedAt}
+  updatedAt={pillar.data.updatedAt}
+  schemas={schemas}
+  showReadingProgress={true}
+>
+  <div class="container">
+    <Breadcrumb items={[{ name: '网络百科', href: '/wiki/' }]} />
+    <header class="page-head">
+      <span class="badge badge-primary">Knowledge Center · 实体技术百科</span>
+      <h1>{pillar.data.h1 ?? pillar.data.title}</h1>
+      <p class="lead">
+        看懂线路架构与代理协议，才能不被“万兆带宽”“全能解锁”等营销话术误导。
+      </p>
+    </header>
+
+    <section style="margin-bottom:2rem;">
+      <h2>核心传输协议实体</h2>
+      <div class="grid-2">
+        {PROTOCOLS.map((p) => (
+          <div class="card">
+            <span class="badge">{p.category}</span>
+            <h3 style="margin:0.5rem 0 0.35rem;">{p.name}</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0;">{p.summary}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section style="margin-bottom:2rem;">
+      <h2>主流跨境线路架构</h2>
+      <div class="grid-2">
+        {NETWORK_LINES.map((n) => (
+          <div class="card">
+            <span class="badge badge-primary">{n.layer}</span>
+            <h3 style="margin:0.5rem 0 0.35rem;">{n.name}</h3>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin:0;">{n.summary}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section style="margin-bottom:2rem;">
+      <h2>百科深度词条</h2>
+      <div class="grid-2">
+        {wikiArticles.map((art) => (
+          <a href={`/wiki/${art.id}/`} class="card article-card">
+            <h3>{art.data.h1 ?? art.data.title}</h3>
+            <p>{art.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <PillarBodySection
+      answerFirst={pillar.data.answerFirst}
+      headings={headings}
+      faqs={pillar.data.faqs}
+      relatedLinks={pillar.data.relatedLinks}
+      evidenceTier={pillar.data.evidenceTier}
+      updatedAt={pillar.data.updatedAt}
+      verifiedAt={pillar.data.verifiedAt}
+    >
+      <Content />
+    </PillarBodySection>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head { margin-bottom: 1.5rem; }
+  .page-head h1 { margin: 0.5rem 0 0.6rem; font-size: 2rem; }
+  .lead { color: var(--text-secondary); max-width: 78ch; }
+  .article-card { text-decoration: none !important; }
+  .article-card:hover { border-color: var(--accent-primary); }
+  .article-card h3 { margin: 0 0 0.4rem; color: var(--text-primary); }
+  .article-card p { margin: 0; color: var(--text-secondary); font-size: 0.88rem; }
+</style>

@@ -1,0 +1,6 @@
+intent_category,user_question,preferred_section,conversion_path
+informational,VPN和机场有什么本质区别？,/vpn/vpn-vs-jichang/,阅读科普 -> 进入机场推荐或VPN推荐
+commercial,2026年预算100元/年以内有哪些靠谱机场？,/pricing/annual/,年付排行 -> 预算选择器 -> 品牌档案 -> 注册CTA
+brand_entity,光速云147永久套餐和轻量版99元/年怎么选？,/reviews/guangsuyun/,深度评测 -> 流量估算器 -> 注册CTA
+tutorial,Windows/macOS怎么用Clash Verge Rev导入订阅？,/clients/clash-verge-rev/,客户端档案 -> 兼容品牌列表
+troubleshooting,为什么节点显示超时或订阅拉取失败？,/diagnostics/subscription-failed/,故障排查 -> 备用客户端或风险情报

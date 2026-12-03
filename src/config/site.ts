@@ -1,0 +1,25 @@
+export const SITE = {
+  domain: 'https://fanqiangvpn.biz',
+  nameZh: '翻墙VPN',
+  nameEn: 'FanQiang VPN',
+  fullTitle: '翻墙VPN (FanQiang VPN) — 纯白网络观测站',
+  tagline: '看懂网络，选对服务。',
+  description:
+    'FanQiang VPN（翻墙VPN）是专注于 VPN 指南、机场品牌数据库、六大平台代理客户端百科与消费决策研究的中文网络观测平台。',
+  telegram: '@XXFF555333',
+  telegramUrl: 'https://t.me/XXFF555333',
+  primaryBrandId: 'guangsuyun',
+  primaryPromoCode: 'AMM',
+  affiliateDisclosure: '含推广链接，通过链接注册可能为本站带来佣金；商业推荐顺序不等同于独立性能排名。',
+  nav: [
+    { label: 'VPN指南', href: '/vpn/', desc: 'VPN推荐、免费与付费区别、与机场架构差异' },
+    { label: '机场推荐', href: '/airports/', desc: '综合推荐、排行榜、AI与流媒体场景决策' },
+    { label: '品牌数据库', href: '/brands/', desc: '33家品牌档案、套餐价格与证据状态检索' },
+    { label: '深度评测', href: '/reviews/', desc: '光速云旗舰万字评测与重点品牌独立分析' },
+    { label: '价格与对比', href: '/pricing/', desc: '月付、年付折算与一次性不限时成本对比' },
+    { label: '客户端中心', href: '/clients/', desc: 'Windows / Android / iOS / macOS / Linux / OpenWrt' },
+    { label: '网络百科', href: '/wiki/', desc: 'IEPL/IPLC专线、VLESS/Trojan协议与延迟指标' },
+    { label: '网络诊断', href: '/diagnostics/', desc: '订阅异常、节点超时排查与风险情报' },
+    { label: '决策工具', href: '/tools/', desc: '预算匹配、每GB成本计算与品牌横向比较' },
+  ],
+} as const;

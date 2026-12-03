@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import FAQ, { type FaqItem } from '../../components/FAQ.astro';
+import RelatedContent from '../../components/RelatedContent.astro';
+import { PROXY_CLIENTS, PLATFORMS } from '../../data/clients';
+import { ACTIVE_BRANDS } from '../../data/brands';
+import { SITE } from '../../config/site';
+
+export function getStaticPaths() {
+  return PROXY_CLIENTS.map((client) => ({
+    params: { slug: client.slug },
+    props: { client },
+  }));
+}
+
+const { client } = Astro.props;
+const compatibleBrands = ACTIVE_BRANDS.filter(
+  (b) => b.clientMode === 'both' || b.clientMode === 'third_party_only'
+).slice(0, 6);
+
+const platformLabels = client.platforms.map((p) => PLATFORMS.find((x) => x.id === p)?.label ?? p);
+const pricingLabel =
+  client.pricingModel === 'free_oss'
+    ? '开源免费'
+    : client.pricingModel === 'paid'
+      ? '应用商店付费买断'
+      : '免费基础功能 + 高级特性内购';
+
+const clientFaqs: FaqItem[] = [
+  {
+    q: `${client.name} 支持哪些操作系统与代理内核？`,
+    a: `${client.name} 当前覆盖 ${platformLabels.join('、')} 平台，底层采用 ${client.cores.join(' / ')} 内核架构，可解析 ${client.protocols.slice(0, 6).join('、')} 等协议。`,
+  },
+  {
+    q: `从哪里获取 ${client.name} 的官方正版安装包？`,
+    a: client.officialUrl
+      ? `请通过本页标注的 ${client.officialSourceType} 官方渠道（${client.officialUrl}）下载，避免使用第三方网盘或来历不明的修改版安装包。`
+      : `当前资料暂未收录 ${client.name} 的官方直链，本站遵循不提供猜测下载地址原则，建议在确认官方项目主页后再行安装。`,
+  },
+  {
+    q: `${client.name} 如何配合机场订阅避免国内应用误走代理？`,
+    a: `导入 ${client.configFormats.join(' / ')} 格式订阅后，建议开启规则分流模式（Rule）而非全局模式，并将国内常用域名、网盘及局域网地址加入直连清单；若开启 TUN 虚拟网卡，需同步排查 DNS 泄漏与 Fake-IP 冲突。`,
+  },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.domain },
+    { '@type': 'ListItem', position: 2, name: '客户端中心', item: `${SITE.domain}/clients/` },
+    { '@type': 'ListItem', position: 3, name: client.name, item: `${SITE.domain}/clients/${client.slug}/` },
+  ],
+};
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: client.name,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: client.platforms.join(', '),
+  url: `${SITE.domain}/clients/${client.slug}/`,
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: clientFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={`${client.name} 档案、配置要点、支持协议与官方来源`}
+  description={`${client.name} 客户端完整技术档案：支持系统、内核架构、订阅格式、安全注意事项及常见故障排查思路。`}
+  ogType="article"
+  updatedAt={client.updatedAt}
+  schemas={[breadcrumbSchema, softwareSchema, faqSchema]}
+>
+  <div class="container">
+    <Breadcrumb items={[
+      { name: '客户端中心', href: '/clients/' },
+      { name: client.name, href: `/clients/${client.slug}/` },
+    ]} />
+
+    <header class="card client-hero">
+      <div class="client-hero-head">
+        <div>
+          <span class="badge badge-primary">代理客户端实体档案</span>
+          <h1>{client.name} — 档案与配置要点</h1>
+          <p class="lead">{client.positioning}</p>
+        </div>
+        <div class="client-hero-cta">
+          {client.officialUrl ? (
+            <a href={client.officialUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary">
+              访问官方项目来源 ({client.officialSourceType})
+            </a>
+          ) : (
+            <span class="badge badge-warn">官方来源待核实（不提供猜测链接）</span>
+          )}
+        </div>
+      </div>
+      <div class="answer-first" style="margin-top:1rem; padding:0.9rem 1rem; background:var(--bg-secondary); border-left:3px solid var(--accent-primary); border-radius:var(--radius-sm);">
+        <strong>核心结论（Answer-First）：</strong>
+        {client.name} 是一款面向 <strong>{platformLabels.join(' / ')}</strong> 平台的代理客户端（{pricingLabel}，维护状态：{client.maintenanceStatus === 'active' ? '活跃维护' : client.maintenanceStatus === 'limited' ? '维护资源有限' : '状态待核实'}），基于 <code>{client.cores.join(' / ')}</code> 内核，支持 <code>{client.configFormats.join(' / ')}</code> 订阅与配置格式。
+      </div>
+    </header>
+
+    <section class="card" style="margin:1.5rem 0;">
+      <h2>核心技术参数与兼容性</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <tbody>
+            <tr><th>支持平台</th><td>{client.platforms.map((p) => PLATFORMS.find((x) => x.id === p)?.label ?? p).join(' · ')}</td></tr>
+            <tr><th>代理内核</th><td class="mono">{client.cores.join(' / ')}</td></tr>
+            <tr><th>支持协议</th><td class="mono">{client.protocols.join(' · ')}</td></tr>
+            <tr><th>订阅与配置格式</th><td>{client.configFormats.join(' / ')}</td></tr>
+            <tr><th>收费模式</th><td>{client.pricingModel === 'free_oss' ? '开源免费' : client.pricingModel === 'paid' ? '应用商店付费买断' : '免费基础 + 高级内购'}</td></tr>
+            <tr><th>维护状态</th><td>{client.maintenanceStatus === 'active' ? '活跃维护' : client.maintenanceStatus === 'limited' ? '维护资源有限' : '状态待核实'}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2" style="margin:1.5rem 0;">
+      <div class="card">
+        <h2>安全与下载注意事项</h2>
+        <p>{client.securityNotes}</p>
+        <ul>
+          <li>导入机场订阅后，切勿在公开网络分享包含个人 UUID/Token 的订阅链接。</li>
+          <li>需要开启 TUN 虚拟网卡或系统代理时，注意核对操作系统防火墙与杀毒软件拦截规则。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>各平台差异与适配说明</h2>
+        <ul>
+          {Object.entries(client.platformNotes).map(([plat, note]) => (
+            <li><strong>{plat.toUpperCase()}：</strong>{note}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {client.commonErrors.length > 0 && (
+      <section class="card" style="margin:1.5rem 0;">
+        <h2>常见错误与故障诊断思路</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>故障现象</th><th>可能原因</th><th>排查思路</th></tr></thead>
+            <tbody>
+              {client.commonErrors.map((err) => (
+                <tr><td>{err.symptom}</td><td>{err.cause}</td><td>{err.fix}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <section class="card" style="margin:1.5rem 0;">
+      <h2>支持第三方订阅的代表品牌</h2>
+      <p style="font-size:0.9rem; color:var(--text-secondary);">以下品牌资料明确记录支持第三方通用订阅导入（具体格式以各品牌订阅面板为准）：</p>
+      <div class="grid-3">
+        {compatibleBrands.map((b) => (
+          <a href={`/brands/${b.slug}/`} class="card" style="padding:0.85rem;">
+            <strong>{b.name}</strong>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.25rem;">{b.protocols.join(' / ')} · {b.lineTypes[0]}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="card" style="margin:1.5rem 0;">
+      <h2>{client.name} 实战部署、分流规范与运维要点</h2>
+      <p>
+        在 {platformLabels.join('、')} 环境下部署 {client.name} 时，建议先确认所选机场订阅面板是否原生下发 <code>{client.configFormats.join(' / ')}</code> 格式配置。
+        由于 {client.name} 底层依托 <code>{client.cores.join(' / ')}</code> 内核解析 {client.protocols.join('、')} 等协议，日常使用时优先保持“规则分流模式（Rule）”运行，将国内常见网站、网盘同步、系统更新与局域网保留网段划归直连，仅让海外目标流量经过代理节点转发。
+      </p>
+      <p>
+        对于需要为终端命令行、桌面 AI 客户端或全局应用提供透明转发的场景，若 {client.name} 支持虚拟网卡（TUN）接管模式，请同步配合 <a href="/diagnostics/dns-leak-and-fake-ip/">DNS 泄漏与 Fake-IP 冲突排查指南</a> 检查国内域名直连列表与内网绕过名单；若导入订阅时遇到拉取超时、证书校验失败或节点列表为空，可对照 <a href="/diagnostics/subscription-failed/">订阅更新失败诊断教程</a> 逐步排查系统时钟与代理端口冲突。
+      </p>
+      <p>
+        如果希望进一步对比桌面端主流内核客户端在内存占用、覆写脚本与日常体验上的差异，可延伸阅读 <a href="/wiki/clash-verge-rev-vs-flclash/">Clash Verge Rev 与 FlClash 深度对比</a>；若计划在路由器层面统一接管全屋设备，请参考 <a href="/vpn/openwrt-soft-router/">OpenWrt 软路由透明代理实战指南</a>。
+      </p>
+    </section>
+
+    <FAQ items={clientFaqs} title={`${client.name} 常见问题解答`} />
+
+    <RelatedContent links={[
+      { title: '返回六大平台客户端中心', href: '/clients/', desc: '对比更多同平台客户端' },
+      { title: '订阅失败与节点超时诊断指南', href: '/diagnostics/subscription-failed/', desc: '系统化排查导入与连接异常' },
+      { title: 'DNS 泄漏与 Fake-IP 冲突排查', href: '/diagnostics/dns-leak-and-fake-ip/', desc: '解决开启 TUN 后的解析异常' },
+      { title: 'VLESS / Trojan / Hysteria 2 协议百科', href: '/wiki/vless-vs-trojan/', desc: '理解不同内核与协议兼容性' },
+    ]} />
+  </div>
+</BaseLayout>
+
+<style>
+  .client-hero { padding: 1.5rem; }
+  .client-hero-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
+  .client-hero h1 { margin: 0.5rem 0 0.6rem; font-size: 1.85rem; }
+  .lead { margin: 0; color: var(--text-secondary); max-width: 72ch; }
+</style>

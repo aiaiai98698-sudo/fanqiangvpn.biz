@@ -1,0 +1,300 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import DataStatus from '../../components/DataStatus.astro';
+import FAQ, { type FaqItem } from '../../components/FAQ.astro';
+import CTAButton from '../../components/CTAButton.astro';
+import InfrastructureSnapshot from '../../components/charts/InfrastructureSnapshot.astro';
+import PerformanceReportChart from '../../components/charts/PerformanceReportChart.astro';
+import AvailabilityMatrixChart from '../../components/charts/AvailabilityMatrixChart.astro';
+import NetworkPathChart from '../../components/charts/NetworkPathChart.astro';
+import RelatedContent from '../../components/RelatedContent.astro';
+import { ALL_BRANDS } from '../../data/brands';
+import { getPromoLink } from '../../config/promotion';
+import { formatBillingCycle, formatTrafficPeriod, getCostPerGb, getMonthlyEquivalent } from '../../utils/pricing';
+import { SITE } from '../../config/site';
+
+export function getStaticPaths() {
+  return ALL_BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const promo = getPromoLink(brand.id);
+const activePlans = brand.plans.filter((p) => p.isActive);
+const historicalPlans = brand.plans.filter((p) => !p.isActive);
+
+const allReviews = await getCollection('reviews', ({ data }) => !data.draft);
+const allComparisons = await getCollection('compare', ({ data }) => !data.draft);
+const matchingReview = allReviews.find((r) => r.data.brandSlug === brand.slug || r.id === brand.slug);
+const matchingComparisons = allComparisons.filter((c) => c.id.includes(brand.slug));
+
+const relatedLinks = [
+  ...(matchingReview
+    ? [{ title: `${brand.name} 深度评测`, href: `/reviews/${matchingReview.id}/`, desc: matchingReview.data.description }]
+    : []),
+  ...matchingComparisons.map((c) => ({
+    title: c.data.h1 ?? c.data.title,
+    href: `/compare/${c.id}/`,
+    desc: c.data.description,
+  })),
+  { title: '返回 33 家品牌数据库', href: '/brands/', desc: '按条件筛选与横向检索全部品牌' },
+  { title: '使用价格计算器比较每 GB 成本', href: '/tools/', desc: '客观核算月付、年付折算与一次性套餐' },
+  { title: '客户端配置与下载中心', href: '/clients/', desc: '查看 Clash Verge Rev、Shadowrocket 等兼容性' },
+  ...(brand.slug !== 'guangsuyun'
+    ? [{ title: '光速云旗舰万字深度评测', href: '/reviews/guangsuyun/', desc: '了解第一主推品牌的完整条款与场景分析' }]
+    : []),
+];
+
+const monthlyPlans = activePlans.filter((p) => p.billingCycle === 'monthly' && !p.isCustom);
+const minMonthlyPlan = monthlyPlans.sort((a, b) => a.priceCny - b.priceCny)[0];
+const clientModeLabel =
+  brand.clientMode === 'both'
+    ? '支持第三方通用订阅及官方客户端'
+    : brand.clientMode === 'third_party_only'
+      ? '支持 Clash / Shadowrocket 等第三方通用订阅'
+      : brand.clientMode === 'proprietary_only'
+        ? '仅支持官方专属客户端（不提供第三方订阅）'
+        : '客户端支持形式待进一步核实';
+
+const brandFaqs: FaqItem[] = [
+  {
+    q: `${brand.name} 的最低入场价格与套餐结构是什么？`,
+    a:
+      activePlans.length > 0
+        ? `${brand.name} 当前在售共 ${activePlans.length} 档套餐${minMonthlyPlan ? `，常规共享月付最低 ${minMonthlyPlan.name}（¥${minMonthlyPlan.priceCny}/月 · ${minMonthlyPlan.trafficGb ?? '待核实'}GB）` : ''}，具体周期条款与优惠边界请以本页明细表及官方结算页为准。`
+        : `${brand.name} 当前资料未提供完整多档套餐表，${brand.entrySpecText ?? '暂不推算实际总金额，建议下单前先向官方核实最新定价'}。`,
+  },
+  {
+    q: `${brand.name} 支持 Clash Verge Rev、Shadowrocket 等第三方客户端吗？`,
+    a: `${clientModeLabel}。${brand.clientNotes}`,
+  },
+  {
+    q: `${brand.name} 的测速与解锁数据属于本站独立实测吗？`,
+    a:
+      brand.performance?.samples?.length
+        ? `不是。本页展示的 ${brand.performance.recordDate} 数据属于 ${brand.performance.periodLabel} 时段的“用户提供文字记录（user_provided）”，未附带原始抓包日志，仅作静态历史参考。`
+        : `当前归档资料未包含 ${brand.name} 的完整多地区实测样本，本站遵循不虚构测速数字原则，建议先通过短周期方案实地验证本地宽带晚高峰表现。`,
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: brandFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.domain },
+    { '@type': 'ListItem', position: 2, name: '品牌数据库', item: `${SITE.domain}/brands/` },
+    { '@type': 'ListItem', position: 3, name: brand.name, item: `${SITE.domain}/brands/${brand.slug}/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${brand.name} 品牌档案、套餐价格与数据核实`}
+  description={`${brand.name} 完整档案：收录套餐价格、推广链接、优惠码、协议线路、历史测速记录与证据状态说明。`}
+  ogType="article"
+  updatedAt={brand.updatedAt}
+  schemas={[breadcrumbSchema, faqSchema]}
+>
+  <div class="container">
+    <Breadcrumb items={[
+      { name: '品牌数据库', href: '/brands/' },
+      { name: brand.name, href: `/brands/${brand.slug}/` },
+    ]} />
+
+    <header class="brand-hero card" style={`border-top: 4px solid ${brand.accentColor};`}>
+      <div class="brand-hero-top">
+        <div>
+          <div class="brand-tags">
+            <span class="badge mono">商业展示 #{String(brand.commercialOrder).padStart(2, '0')}</span>
+            {brand.tier === 'flagship_promo' && <span class="badge badge-primary">第一商业主推</span>}
+            {brand.status === 'historical' && <span class="badge badge-err">历史归档（不参与当前排行）</span>}
+          </div>
+          <h1>{brand.name} {brand.aliases?.length ? `(${brand.aliases.join(' / ')})` : ''} 品牌档案</h1>
+          <DataStatus tier={brand.evidenceTier} updatedAt={brand.updatedAt} verifiedAt={brand.lastVerified} />
+          <p class="brand-hero-summary">{brand.summary}</p>
+          <div style="margin-top:0.85rem; padding:0.75rem 0.9rem; background:var(--bg-secondary); border-left:3px solid var(--accent-primary); border-radius:var(--radius-sm); font-size:0.9rem;">
+            <strong>档案速览（Answer-First）：</strong>
+            {brand.name} 商业展示位列 #{brand.commercialOrder}（{brand.foundedYear ? `${brand.foundedYear} 年起运营` : '成立年份待核实'}），传输架构为 <strong>{brand.lineTypes.join(' / ')}</strong>，协议标注为 <code>{brand.protocols.join(' / ')}</code>，客户端模式为 <strong>{clientModeLabel}</strong>。
+          </div>
+        </div>
+
+        <div class="brand-hero-cta">
+          <CTAButton brandId={brand.id} placement="brand_profile_hero" />
+          {promo?.altUrls && promo.altUrls.length > 0 && (
+            <div class="alt-links">
+              {promo.altUrls.map((alt) => (
+                <a href={alt.url} target="_blank" rel="nofollow sponsored noopener" class="alt-link">
+                  {alt.label} →
+                </a>
+              ))}
+            </div>
+          )}
+          {matchingReview && (
+            <a href={`/reviews/${matchingReview.id}/`} class="btn btn-secondary" style="margin-top:0.4rem;">
+              阅读 {brand.name} 深度评测
+            </a>
+          )}
+        </div>
+      </div>
+    </header>
+
+    <InfrastructureSnapshot brand={brand} />
+
+    <!-- Plans Section -->
+    <section class="section-block">
+      <h2>套餐价格与条款明细</h2>
+      {activePlans.length > 0 ? (
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>套餐名称</th>
+                <th>计费方式</th>
+                <th>实付价格</th>
+                <th>折算月价</th>
+                <th>流量额度</th>
+                <th>流量周期</th>
+                <th>理论每GB成本</th>
+                <th>条款与备注</th>
+              </tr>
+            </thead>
+            <tbody class="mono">
+              {activePlans.map((plan) => {
+                const eq = getMonthlyEquivalent(plan);
+                const perGb = getCostPerGb(plan);
+                return (
+                  <tr>
+                    <td style="font-family:var(--font-sans); font-weight:600;">
+                      {plan.name}
+                      {plan.isCustom && <span class="badge" style="margin-left:0.35rem;">定制</span>}
+                      {plan.isPromotionalLimited && <span class="badge badge-warn" style="margin-left:0.35rem;">限时/限量</span>}
+                    </td>
+                    <td style="font-family:var(--font-sans);">{formatBillingCycle(plan.billingCycle)}</td>
+                    <td>¥{plan.priceCny}</td>
+                    <td>{eq !== null ? `¥${eq}/月` : '—'}</td>
+                    <td>{plan.trafficGb !== null ? `${plan.trafficGb} GB` : '待核实'}</td>
+                    <td style="font-family:var(--font-sans);">{formatTrafficPeriod(plan.trafficPeriod)}</td>
+                    <td>{perGb !== null ? `¥${perGb}` : '—'}</td>
+                    <td style="font-family:var(--font-sans); font-size:0.84rem; color:var(--text-secondary);">{plan.notes ?? '—'}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div class="card">
+          <p style="margin:0; color:var(--text-secondary);">
+            <strong>未提供完整套餐表：</strong>
+            {brand.entrySpecText ?? '当前资料未收录完整套餐表，不能自动推算实际付款总金额。'}
+          </p>
+        </div>
+      )}
+
+      {historicalPlans.length > 0 && (
+        <div style="margin-top:1.25rem;">
+          <h3>历史套餐记录（不视为当前在售）</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>套餐名称</th><th>计费周期</th><th>历史价格</th><th>流量</th><th>备注</th></tr>
+              </thead>
+              <tbody>
+                {historicalPlans.map((p) => (
+                  <tr>
+                    <td>{p.name}</td>
+                    <td>{formatBillingCycle(p.billingCycle)}</td>
+                    <td class="mono">¥{p.priceCny}</td>
+                    <td class="mono">{p.trafficGb !== null ? `${p.trafficGb} GB` : '带遮挡/缺失'}</td>
+                    <td>{p.notes ?? '历史归档记录'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </section>
+
+    <!-- Charts -->
+    <PerformanceReportChart brandName={brand.name} accentColor={brand.accentColor} performance={brand.performance} />
+    <AvailabilityMatrixChart brandName={brand.name} availability={brand.availability} />
+    <NetworkPathChart brandName={brand.name} lineTypes={brand.lineTypes} protocols={brand.protocols} accentColor={brand.accentColor} />
+
+    <!-- Highlights, Limitations & Conflicts -->
+    <section class="grid-2 section-block">
+      <div class="card">
+        <h3>资料核心特点</h3>
+        <ul>
+          {brand.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+      </div>
+      <div class="card">
+        <h3>限制、缺失与数据冲突说明</h3>
+        <ul>
+          {brand.limitations.map((l) => <li>{l}</li>)}
+          {brand.conflicts?.map((c) => <li><strong>数据冲突记录：</strong>{c}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="card section-block">
+      <h2>{brand.name} 数据化选型评估与风险边界分析</h2>
+      <p>
+        从已核实的档案资料来看，{brand.name} 在本数据库中的证据等级为 <code>{brand.evidenceTier}</code>（最近核对：{brand.lastVerified ?? brand.updatedAt}）。
+        {activePlans.length > 0
+          ? `当前已收录 ${activePlans.length} 档在售套餐，${minMonthlyPlan ? `其中共享月付门槛为 ${minMonthlyPlan.name}（实付 ¥${minMonthlyPlan.priceCny}/月），` : ''}建议结合本站「价格与成本计算器」按个人真实月均流量核算理论每 GB 成本，避免只看首月标价而忽略周期折扣或重置限制。`
+          : `由于当前资料尚未补齐完整多档套餐表，建议在官网下单前核实最新计费周期、重置规则与退款条款，切勿在缺乏完整价格依据时直接购入超长周期方案。`}
+      </p>
+      <p>
+        在客户端适配与日常运维层面，{brand.name} 当前归类为「{clientModeLabel}」。
+        {brand.clientMode === 'proprietary_only'
+          ? '由于不提供 Clash 或 Shadowrocket 第三方通用订阅，依赖 OpenWrt 软路由或习惯在一款开源软件中管理多机场故障转移的用户，建议同步对照支持开放订阅的第一主推品牌光速云。'
+          : '若需在 Windows、macOS、iOS、Android 或 OpenWrt 软路由上配置精细分流规则，可前往客户端中心获取正统官方项目来源，并在开启 TUN 虚拟网卡模式时做好 DNS 防泄漏核查。'}
+      </p>
+      {brand.slug !== 'guangsuyun' && (
+        <p>
+          <strong>横向基准提示：</strong>若你重视长期运营底蕴（2020 年起）、明确的 VLESS + IEPL/IPLC 专线架构、已确认的 Clash/Shadowrocket 通用订阅以及百元级不限时备用包（147 永久套餐 ¥147/247GB），建议同步查看第一主推品牌 <a href="/reviews/guangsuyun/">光速云万字旗舰评测</a>（新人优惠码 <code>{SITE.primaryPromoCode}</code>，轻量版 ¥99/年与 147 永久套餐除外）。
+        </p>
+      )}
+    </section>
+
+    <FAQ items={brandFaqs} title={`${brand.name} 常见问题解答`} />
+
+    <RelatedContent links={relatedLinks} />
+  </div>
+</BaseLayout>
+
+<style>
+  .brand-hero { padding: 1.5rem; margin-bottom: 1.25rem; }
+  .brand-hero-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .brand-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.5rem; }
+  .brand-hero h1 { margin: 0 0 0.5rem; font-size: 1.85rem; }
+  .brand-hero-summary { margin: 0; color: var(--text-secondary); }
+  .brand-hero-cta { display: flex; flex-direction: column; gap: 0.5rem; }
+  .alt-links { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.82rem; }
+  .section-block { margin: 2rem 0; }
+  .section-block h2 { font-size: 1.35rem; margin-bottom: 0.9rem; }
+  @media (max-width: 860px) {
+    .brand-hero-top { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="站内全文检索 — 搜索品牌、套餐、客户端与网络百科"
+  description="使用 Pagefind 中文全文检索快速查找 33 家机场品牌、套餐价格、代理客户端与技术百科。"
+  noindex={true}
+>
+  <div class="container">
+    <Breadcrumb items={[{ name: '站内搜索', href: '/search/' }]} />
+    <header class="page-head">
+      <h1>站内全文检索</h1>
+      <p class="lead">支持搜索品牌名称（如“光速云”“暮光加速”）、协议（VLESS/IEPL）、客户端（Clash Verge Rev/Shadowrocket）或常见问题。</p>
+    </header>
+
+    <div class="card search-shell">
+      <div id="pagefindSearch"></div>
+    </div>
+  </div>
+</BaseLayout>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    const target = document.getElementById('pagefindSearch');
+    if (window.PagefindUI) {
+      new window.PagefindUI({
+        element: '#pagefindSearch',
+        showSubResults: true,
+        showImages: false,
+        translations: {
+          placeholder: '输入关键词搜索全站内容（如：光速云、IEPL、Clash、不限时）...',
+          zero_results: '未找到与 “[SEARCH_TERM]” 相关的页面，请尝试更换关键词或前往品牌数据库筛选。',
+          many_results: '共找到 [COUNT] 条相关结果',
+          one_result: '共找到 1 条相关结果',
+        },
+      });
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q');
+      if (q) {
+        const input = target?.querySelector('input');
+        if (input) {
+          input.value = q;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }
+    } else if (target) {
+      target.innerHTML = '<p style="color:#64748b;">Pagefind 索引将在生产构建（npm run build）后自动激活。</p>';
+    }
+  });
+</script>
+
+<style>
+  .page-head { margin-bottom: 1.5rem; }
+  .page-head h1 { margin: 0 0 0.4rem; font-size: 1.9rem; }
+  .lead { color: var(--text-secondary); margin: 0; }
+  .search-shell { padding: 1.5rem; }
+</style>

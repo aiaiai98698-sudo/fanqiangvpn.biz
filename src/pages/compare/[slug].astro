@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('compare', ({ data }) => !data.draft);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  h1={entry.data.h1}
+  breadcrumbs={[
+    { name: '品牌横向比较', href: '/compare/' },
+    { name: entry.data.h1 ?? entry.data.title, href: `/compare/${entry.id}/` },
+  ]}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  verifiedAt={entry.data.verifiedAt}
+  evidenceTier={entry.data.evidenceTier}
+  answerFirst={entry.data.answerFirst}
+  headings={headings}
+  faqs={entry.data.faqs}
+  relatedLinks={entry.data.relatedLinks}
+>
+  <Content />
+</ArticleLayout>

@@ -1,0 +1,20 @@
+{
+  "updatedAt": "2026-12-03T13:55:00+08:00",
+  "primaryDomain": "https://fanqiangvpn.biz",
+  "status": "local-pass",
+  "totalHtmlPages": 102,
+  "sitemapUrlsCount": 100,
+  "checks": {
+    "testAll": "passed",
+    "auditPillar": "passed",
+    "auditSecondary": "passed",
+    "auditThirdLevel": "passed",
+    "auditSiteContentLinks": "passed",
+    "auditPrelaunchSeo": "passed"
+  },
+  "pendingOnlineSteps": [
+    "部署 dist/ 至生产 Apache 服务器并验证 HTTPS/301/404 响应头",
+    "在 Google Search Console / Bing Webmaster Tools / 百度 / 神马完成所有权验证与 Sitemap 提交",
+    "生产上线后运行 scripts/indexnow/submit.ps1 推送真实上线 URL"
+  ]
+}

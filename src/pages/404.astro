@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404)"
+  description="您访问的页面不存在或已迁移。"
+  noindex={true}
+>
+  <div class="container" style="padding: 4rem 1.25rem; text-align:center;">
+    <span class="badge badge-err mono">HTTP 404</span>
+    <h1 style="margin:0.75rem 0;">未找到您访问的页面</h1>
+    <p style="color:var(--text-secondary); max-width:52ch; margin:0 auto 1.5rem;">
+      该 URL 可能已迁移或拼写有误。您可以通过站内检索、品牌数据库或网站地图快速找到所需内容。
+    </p>
+    <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:0.65rem;">
+      <a href="/" class="btn btn-primary">返回首页</a>
+      <a href="/brands/" class="btn btn-secondary">33家品牌数据库</a>
+      <a href="/search/" class="btn btn-secondary">站内全文搜索</a>
+      <a href="/sitemap/" class="btn btn-secondary">HTML 网站地图</a>
+    </div>
+  </div>
+</BaseLayout>

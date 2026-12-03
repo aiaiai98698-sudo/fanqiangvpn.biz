@@ -1,0 +1,158 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb, { type BreadcrumbItem } from '../components/Breadcrumb.astro';
+import DataStatus from '../components/DataStatus.astro';
+import ArticleTOC, { type HeadingItem } from '../components/ArticleTOC.astro';
+import FAQ, { type FaqItem } from '../components/FAQ.astro';
+import RelatedContent from '../components/RelatedContent.astro';
+import { SITE } from '../config/site';
+import type { EvidenceTier } from '../data/types';
+
+interface Props {
+  title: string;
+  description: string;
+  h1?: string;
+  breadcrumbs: BreadcrumbItem[];
+  publishedAt: string;
+  updatedAt: string;
+  verifiedAt?: string;
+  evidenceTier: EvidenceTier;
+  answerFirst: string;
+  headings: HeadingItem[];
+  faqs?: FaqItem[];
+  relatedLinks?: { title: string; href: string; desc?: string }[];
+}
+
+const {
+  title,
+  description,
+  h1,
+  breadcrumbs,
+  publishedAt,
+  updatedAt,
+  verifiedAt,
+  evidenceTier,
+  answerFirst,
+  headings,
+  faqs = [],
+  relatedLinks = [],
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, SITE.domain).toString();
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.domain },
+    ...breadcrumbs.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 2,
+      name: b.name,
+      item: new URL(b.href, SITE.domain).toString(),
+    })),
+  ],
+};
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: h1 ?? title,
+  description,
+  datePublished: publishedAt,
+  dateModified: updatedAt,
+  mainEntityOfPage: canonicalUrl,
+  publisher: {
+    '@type': 'Organization',
+    name: `${SITE.nameZh} (${SITE.nameEn})`,
+    url: SITE.domain,
+  },
+};
+
+const schemas: Record<string, unknown>[] = [breadcrumbSchema, articleSchema];
+if (faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedAt={publishedAt}
+  updatedAt={updatedAt}
+  schemas={schemas}
+  showReadingProgress={true}
+>
+  <div class="container">
+    <Breadcrumb items={breadcrumbs} />
+    <div class="article-grid">
+      <article class="article-main">
+        <header class="article-header">
+          <h1>{h1 ?? title}</h1>
+          <DataStatus tier={evidenceTier} updatedAt={updatedAt} verifiedAt={verifiedAt} />
+          <div class="answer-first-box">
+            <strong>核心结论（Answer-First）</strong>
+            <p>{answerFirst}</p>
+          </div>
+        </header>
+
+        <div class="prose" data-topic-content>
+          <slot />
+        </div>
+
+        <FAQ items={faqs} />
+        <RelatedContent links={relatedLinks} />
+      </article>
+
+      <aside class="article-sidebar">
+        <ArticleTOC headings={headings} />
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .article-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 2.25rem;
+    align-items: start;
+  }
+  .article-header h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+    line-height: 1.25;
+  }
+  .answer-first-box {
+    background: var(--accent-soft);
+    border: 1px solid rgba(37, 99, 235, 0.24);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.2rem;
+    margin: 1rem 0 1.75rem;
+  }
+  .answer-first-box strong {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--accent-primary);
+    margin-bottom: 0.35rem;
+  }
+  .answer-first-box p {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+  @media (max-width: 960px) {
+    .article-grid { grid-template-columns: 1fr; }
+    .article-sidebar { order: -1; }
+  }
+</style>

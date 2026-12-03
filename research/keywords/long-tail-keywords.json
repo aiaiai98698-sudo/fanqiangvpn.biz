@@ -1,0 +1,13 @@
+{
+  "updatedAt": "2026-12-03",
+  "questions": [
+    { "q": "Clash Verge Rev 怎么配置机场订阅", "targetUrl": "/clients/clash-verge-rev/", "intent": "tutorial" },
+    { "q": "Shadowrocket 小火箭怎么买和导入节点", "targetUrl": "/clients/shadowrocket/", "intent": "tutorial" },
+    { "q": "IEPL 专线和 IPLC 专线有什么区别", "targetUrl": "/wiki/iepl-vs-iplc/", "intent": "informational" },
+    { "q": "VLESS Reality 和 Trojan 协议哪个更稳", "targetUrl": "/wiki/vless-vs-trojan/", "intent": "informational" },
+    { "q": "订阅更新失败或节点超时怎么排查", "targetUrl": "/diagnostics/subscription-failed/", "intent": "troubleshooting" },
+    { "q": "NekoBox 为什么提示不要用 Google Play 版", "targetUrl": "/clients/nekobox/", "intent": "safety" },
+    { "q": "不限时一次性流量包适合什么人买", "targetUrl": "/pricing/onetime/", "intent": "commercial" },
+    { "q": "ChatGPT 和 Claude 提示区域限制怎么办", "targetUrl": "/diagnostics/ai-region-block/", "intent": "troubleshooting" }
+  ]
+}

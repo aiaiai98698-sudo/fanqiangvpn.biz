@@ -1,0 +1,22 @@
+{
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "date": "2026-12-03",
+      "topic": "Evidence Tier for 2026-10-19 speed records",
+      "decision": "Classify all 2026-10-19 non-peak speed records as user_provided without raw evidence, never as site_measured."
+    },
+    {
+      "id": "DEC-002",
+      "date": "2026-12-03",
+      "topic": "Historical brands exclusion from active pricing rankings",
+      "decision": "Exclude 宇宙云, 灵动云, 浪网, 边缘节点 from active pricing rankings; preserve as historical archives."
+    },
+    {
+      "id": "DEC-003",
+      "date": "2026-12-03",
+      "topic": "Commercial order vs independent performance",
+      "decision": "Follow top 1-14 commercial display order in featured commercial modules while keeping objective calculators and sort options neutral."
+    }
+  ]
+}

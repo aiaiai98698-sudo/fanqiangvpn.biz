@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import RelatedContent from '../components/RelatedContent.astro';
+import { SITE } from '../config/site';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.domain },
+    { '@type': 'ListItem', position: 2, name: '关于我们', item: `${SITE.domain}/about/` },
+  ],
+};
+---
+
+<BaseLayout
+  title="关于我们、编辑准则与商业披露"
+  description="了解翻墙VPN (FanQiang VPN) 的双核心研究定位、编辑独立性原则、商业推广披露机制及官方联系渠道。"
+  schemas={[breadcrumbSchema]}
+>
+  <div class="container">
+    <Breadcrumb items={[{ name: '关于我们', href: '/about/' }]} />
+
+    <header class="page-head">
+      <span class="badge badge-primary">E-E-A-T · 关于本站</span>
+      <h1>关于 {SITE.nameZh} ({SITE.nameEn})</h1>
+      <p class="lead">
+        {SITE.nameZh}（{SITE.domain}）是一个面向中文用户的 VPN 科普、33 家机场品牌数据库、六大平台代理客户端百科与消费决策研究平台。
+      </p>
+    </header>
+
+    <section class="grid-2" style="margin-top:1.5rem;">
+      <article class="card">
+        <h2>一、核心定位：双核心架构，拒绝概念混淆</h2>
+        <p>
+          在中文互联网讨论中，传统 VPN（如 WireGuard / OpenVPN 客户端直连加密隧道）、中转/专线机场订阅（基于 Clash / sing-box / Xray 内核的节点订阅）以及本地代理客户端软件经常被混为一谈。
+          本站采用“VPN 泛搜索知识中心 + 机场品牌研究数据库 + 消费决策中心”的三位一体架构，把协议原理、客户端官方来源与商业套餐条款拆分核验，帮助读者建立清晰的技术认知。
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>二、编辑独立性与商业推广披露</h2>
+        <p>
+          <strong>透明披露：</strong>{SITE.affiliateDisclosure}
+          当前本站第一商业主推品牌为<strong>光速云</strong>（新人优惠码 <code>{SITE.primaryPromoCode}</code>，轻量版 ¥99/年与 147 永久套餐除外）。
+        </p>
+        <p>
+          本站严格将“商业推荐顺序”与“同口径计算结果”隔离：在价格对比工具、月付/年付/一次性榜单与品牌档案中，所有实付价格、折算月价、每 GB 成本以及已知资料冲突均如实展示，不因推广合作隐瞒限制条款或编造未核实测速数据。
+        </p>
+      </article>
+    </section>
+
+    <section class="grid-2" style="margin-top:1.5rem;">
+      <article class="card">
+        <h2>三、内容更新与事实核验纪律</h2>
+        <ul>
+          <li><strong>真实来源标明：</strong>所有客户端下载地址仅采信 GitHub Releases、App Store 或项目官网，不提供第三方网盘猜测包。</li>
+          <li><strong>历史档案隔离：</strong>已停服或存在重大价格摘要冲突的历史记录（如部分早年摘要），均明确标示并排除在当前在售推荐之外。</li>
+          <li><strong>持续增量维护：</strong>每次新增品牌评测或对比页面，均执行全站链接图谱、SEO 元数据与内容完整度自动化验证。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>四、官方联系方式与边界声明</h2>
+        <p>
+          本站唯一官方 Telegram 联系方式为 <strong>{SITE.telegram}</strong>（<a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer nofollow">{SITE.telegramUrl}</a>），仅用于接收数据勘误反馈与内容合作咨询。
+        </p>
+        <p style="color:var(--text-secondary);">
+          <strong>重要免责声明：</strong>本站不代表任何被收录或推广的机场品牌官方客服，不经手用户订阅付款，亦不对任何第三方网络服务的绝对可用性、退款或长期存续作出担保。
+        </p>
+      </article>
+    </section>
+
+    <RelatedContent links={[
+      { title: '评测方法论与证据分级标准', href: '/methodology/', desc: '了解本站如何区分用户提交样本、官方资料与编辑分析' },
+      { title: '33 家机场品牌数据库', href: '/brands/', desc: '按条件筛选在售套餐、协议与核实状态' },
+      { title: '光速云旗舰万字深度评测', href: '/reviews/guangsuyun/', desc: '查看第一主推品牌的完整条款与适用边界' },
+      { title: '交互式价格计算器', href: '/tools/', desc: '独立核算月付、年付折算与每 GB 真实成本' },
+    ]} />
+  </div>
+</BaseLayout>

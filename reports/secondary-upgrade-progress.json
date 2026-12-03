@@ -1,0 +1,20 @@
+{
+  "updatedAt": "2026-12-03T12:44:15+08:00",
+  "thresholdHanChars": 10000,
+  "allPassed": true,
+  "topics": [
+    { "id": "vpn-tuijian", "route": "/vpn/vpn-tuijian/", "pillar": "/vpn/", "priority": "S", "targetMinHan": 10000, "effectiveHan": 10030, "status": "已通过严格审计" },
+    { "id": "vpn-vs-jichang", "route": "/vpn/vpn-vs-jichang/", "pillar": "/vpn/", "priority": "S", "targetMinHan": 10000, "effectiveHan": 10039, "status": "已通过严格审计" },
+    { "id": "mianfei-vpn", "route": "/vpn/mianfei-vpn/", "pillar": "/vpn/", "priority": "S", "targetMinHan": 10000, "effectiveHan": 10019, "status": "已通过严格审计" },
+    { "id": "xingjiabi", "route": "/airports/xingjiabi/", "pillar": "/airports/", "priority": "S", "targetMinHan": 10000, "effectiveHan": 10005, "status": "已通过严格审计" },
+    { "id": "ai-unlock", "route": "/airports/ai-unlock/", "pillar": "/airports/", "priority": "S", "targetMinHan": 10000, "effectiveHan": 10030, "status": "已通过严格审计" },
+    { "id": "pricing-monthly", "route": "/pricing/monthly/", "pillar": "/pricing/", "priority": "A", "targetMinHan": 10000, "effectiveHan": 10036, "status": "已通过严格审计" },
+    { "id": "pricing-annual", "route": "/pricing/annual/", "pillar": "/pricing/", "priority": "A", "targetMinHan": 10000, "effectiveHan": 10013, "status": "已通过严格审计" },
+    { "id": "pricing-onetime", "route": "/pricing/onetime/", "pillar": "/pricing/", "priority": "A", "targetMinHan": 10000, "effectiveHan": 10020, "status": "已通过严格审计" },
+    { "id": "iepl-vs-iplc", "route": "/wiki/iepl-vs-iplc/", "pillar": "/wiki/", "priority": "B", "targetMinHan": 10000, "effectiveHan": 10001, "status": "已通过严格审计" },
+    { "id": "vless-vs-trojan", "route": "/wiki/vless-vs-trojan/", "pillar": "/wiki/", "priority": "B", "targetMinHan": 10000, "effectiveHan": 10020, "status": "已通过严格审计" },
+    { "id": "network-metrics", "route": "/wiki/network-metrics/", "pillar": "/wiki/", "priority": "B", "targetMinHan": 10000, "effectiveHan": 10040, "status": "已通过严格审计" },
+    { "id": "subscription-failed", "route": "/diagnostics/subscription-failed/", "pillar": "/diagnostics/", "priority": "B", "targetMinHan": 10000, "effectiveHan": 10034, "status": "已通过严格审计" },
+    { "id": "ai-region-block", "route": "/diagnostics/ai-region-block/", "pillar": "/diagnostics/", "priority": "B", "targetMinHan": 10000, "effectiveHan": 10004, "status": "已通过严格审计" }
+  ]
+}

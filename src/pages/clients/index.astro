@@ -1,0 +1,129 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import PillarBodySection from '../../components/PillarBodySection.astro';
+import { PLATFORMS, PROXY_CLIENTS, getClientsByPlatform } from '../../data/clients';
+import { SITE } from '../../config/site';
+
+const pillar = await getEntry('pillars', 'clients');
+if (!pillar) throw new Error('Missing src/content/pillars/clients.md');
+const { Content, headings } = await render(pillar);
+
+const canonicalUrl = `${SITE.domain}/clients/`;
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '六大平台第三方代理客户端百科',
+  numberOfItems: PROXY_CLIENTS.length,
+  itemListElement: PROXY_CLIENTS.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.name,
+    url: `${SITE.domain}/clients/${c.slug}/`,
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.domain },
+    { '@type': 'ListItem', position: 2, name: '客户端中心', item: canonicalUrl },
+  ],
+};
+---
+
+<BaseLayout
+  title={pillar.data.title}
+  description={pillar.data.description}
+  schemas={[itemListSchema, breadcrumbSchema]}
+  showReadingProgress={true}
+>
+  <div class="container">
+    <Breadcrumb items={[{ name: '客户端中心', href: '/clients/' }]} />
+
+    <header class="page-head">
+      <span class="badge badge-primary">Knowledge Center · 共 {PROXY_CLIENTS.length} 款统一实体</span>
+      <h1>{pillar.data.h1 ?? pillar.data.title}</h1>
+      <p class="lead">
+        代理客户端分为“第三方通用客户端”（导入机场订阅）与“机场专属客户端”（账号登录即用）。本站仅收录可核实官方项目来源的通用客户端，并对维护状态受限（如 NekoBox Google Play 仿冒警告、Mihomo Party 维护状态）作明确标注。
+      </p>
+      <div class="platform-jumps">
+        {PLATFORMS.map((p) => (
+          <a href={`#platform-${p.id}`} class="btn btn-secondary">{p.name}</a>
+        ))}
+      </div>
+    </header>
+
+    {PLATFORMS.map((platform) => {
+      const list = getClientsByPlatform(platform.id);
+      return (
+        <section id={`platform-${platform.id}`} class="platform-section">
+          <div class="platform-head">
+            <h2>{platform.label} ({list.length})</h2>
+            <p>{platform.desc}</p>
+          </div>
+          <div class="grid-3">
+            {list.map((client) => (
+              <article class="card client-card">
+                <div>
+                  <div class="client-top">
+                    <h3><a href={`/clients/${client.slug}/`}>{client.name}</a></h3>
+                    {client.maintenanceStatus === 'active' && <span class="badge badge-ok">活跃维护</span>}
+                    {client.maintenanceStatus === 'limited' && <span class="badge badge-warn">维护有限</span>}
+                    {client.maintenanceStatus === 'unverified' && <span class="badge badge-err">状态待核实</span>}
+                  </div>
+                  <p class="client-pos">{client.platformNotes[platform.id] ?? client.positioning}</p>
+                </div>
+                <div class="client-meta">
+                  <div class="mono" style="font-size:0.78rem; color:var(--text-muted);">
+                    内核：{client.cores.join(' / ')}
+                  </div>
+                  <div class="client-actions">
+                    <a href={`/clients/${client.slug}/`} class="btn btn-secondary">档案与配置要点</a>
+                    {client.officialUrl && (
+                      <a href={client.officialUrl} target="_blank" rel="noopener nofollow" class="btn btn-primary">官方项目</a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+
+    <PillarBodySection
+      answerFirst={pillar.data.answerFirst}
+      headings={headings}
+      faqs={pillar.data.faqs}
+      relatedLinks={pillar.data.relatedLinks}
+      evidenceTier={pillar.data.evidenceTier}
+      updatedAt={pillar.data.updatedAt}
+      verifiedAt={pillar.data.verifiedAt}
+    >
+      <Content />
+    </PillarBodySection>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head { margin-bottom: 2rem; }
+  .page-head h1 { margin: 0.5rem 0 0.6rem; font-size: 2rem; }
+  .lead { color: var(--text-secondary); max-width: 78ch; }
+  .platform-jumps { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .platform-section { margin: 2.5rem 0; scroll-margin-top: 5.5rem; }
+  .platform-head { margin-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.5rem; }
+  .platform-head h2 { margin: 0 0 0.25rem; font-size: 1.4rem; }
+  .platform-head p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+  .client-card { display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem; }
+  .client-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+  .client-top h3 { margin: 0; font-size: 1.05rem; }
+  .client-top h3 a { color: var(--text-primary); }
+  .client-pos { margin: 0.5rem 0 0; font-size: 0.87rem; color: var(--text-secondary); }
+  .client-meta { display: flex; flex-direction: column; gap: 0.6rem; }
+  .client-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .client-actions .btn { padding: 0.42rem 0.78rem; font-size: 0.82rem; }
+</style>

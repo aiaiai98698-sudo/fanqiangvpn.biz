@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-03T05:54:36.775Z",
+  "allRequiredPassed": true,
+  "results": [
+    {
+      "route": "/vpn/",
+      "required": true,
+      "minChars": 10000,
+      "hanChars": 10212,
+      "deficit": 0,
+      "passed": true,
+      "exemptReason": null
+    },
+    {
+      "route": "/airports/",
+      "required": true,
+      "minChars": 10000,
+      "hanChars": 10050,
+      "deficit": 0,
+      "passed": true,
+      "exemptReason": null
+    },
+    {
+      "route": "/brands/",
+      "required": true,
+      "minChars": 10000,
+      "hanChars": 10064,
+      "deficit": 0,
+      "passed": true,
+      "exemptReason": null
+    },
+    {
+      "route": "/reviews/",
+      "required": true,
+      "minChars": 10000,
+      "hanChars": 10042,
+      "deficit": 0,
+      "passed": true,
+      "exemptReason": null
+    },
+    {
+      "route": "/pricing/",
+      "required": true,
+      "minChars": 10000,
+      "hanChars": 10036,
+      "deficit": 0,
+      "passed": true,
+      "exemptReason": null
+    },
+    {
+      "route": "/clients/",
+      "required": true,
+      "minChars": 10000,
+      "hanChars": 10064,
+      "deficit": 0,
+      "passed": true,
+      "exemptReason": null
+    },
+    {
+      "route": "/wiki/",
+      "required": true,
+      "minChars": 10000,
+      "hanChars": 10027,
+      "deficit": 0,
+      "passed": true,
+      "exemptReason": null
+    },
+    {
+      "route": "/diagnostics/",
+      "required": true,
+      "minChars": 10000,
+      "hanChars": 10048,
+      "deficit": 0,
+      "passed": true,
+      "exemptReason": null
+    },
+    {
+      "route": "/tools/",
+      "required": false,
+      "minChars": 0,
+      "hanChars": 0,
+      "deficit": 0,
+      "passed": true,
+      "exemptReason": "纯交互消费决策计算器与筛选工具页"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "updatedAt": "2026-12-03",
+  "brands": [
+    { "brand": "光速云", "slug": "guangsuyun", "primaryKeyword": "光速云评测", "secondary": ["光速云官网", "光速云优惠码AMM", "光速云147永久套餐", "光速云怎么样"], "profileUrl": "/brands/guangsuyun/", "reviewUrl": "/reviews/guangsuyun/" },
+    { "brand": "暮光加速", "slug": "muguang", "primaryKeyword": "暮光加速评测", "secondary": ["暮光加速优惠码", "暮光加速怎么样"], "profileUrl": "/brands/muguang/", "reviewUrl": "/reviews/muguang/" },
+    { "brand": "飞猫云", "slug": "feimaoyun", "primaryKeyword": "飞猫云评测", "secondary": ["飞猫云客户端", "飞猫云学生版"], "profileUrl": "/brands/feimaoyun/", "reviewUrl": "/reviews/feimaoyun/" },
+    { "brand": "微风网络", "slug": "weifeng", "primaryKeyword": "微风网络评测", "secondary": ["微风网络IEPL", "微风网络套餐"], "profileUrl": "/brands/weifeng/", "reviewUrl": "/reviews/weifeng/" },
+    { "brand": "大佬云", "slug": "dalaoyun", "primaryKeyword": "大佬云评测", "secondary": ["大佬云年付", "大佬云优惠码"], "profileUrl": "/brands/dalaoyun/", "reviewUrl": "/reviews/dalaoyun/" },
+    { "brand": "星岛梦", "slug": "xingdaomeng", "primaryKeyword": "星岛梦评测", "secondary": ["星岛梦不限设备", "星岛梦永久套餐"], "profileUrl": "/brands/xingdaomeng/", "reviewUrl": "/reviews/xingdaomeng/" }
+  ],
+  "note": "其余27家品牌均在 /brands/<slug>/ 拥有唯一品牌实体档案与独立关键词边界。"
+}

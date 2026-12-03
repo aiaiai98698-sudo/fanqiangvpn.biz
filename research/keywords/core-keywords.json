@@ -1,0 +1,17 @@
+{
+  "updatedAt": "2026-12-03",
+  "volumeStatus": "待验证（未接入第三方关键词库API）",
+  "keywords": [
+    { "keyword": "翻墙VPN", "topic": "VPN指南", "intent": "informational_commercial", "targetUrl": "/vpn/", "priority": "P0", "stage": "awareness" },
+    { "keyword": "VPN推荐", "topic": "VPN指南", "intent": "commercial", "targetUrl": "/vpn/vpn-tuijian/", "priority": "P0", "stage": "consideration" },
+    { "keyword": "免费VPN", "topic": "VPN指南", "intent": "informational_commercial", "targetUrl": "/vpn/mianfei-vpn/", "priority": "P0", "stage": "awareness" },
+    { "keyword": "付费VPN", "topic": "VPN指南", "intent": "commercial", "targetUrl": "/vpn/fufei-vpn/", "priority": "P1", "stage": "consideration" },
+    { "keyword": "VPN与机场区别", "topic": "VPN指南", "intent": "informational", "targetUrl": "/vpn/vpn-vs-jichang/", "priority": "P0", "stage": "awareness" },
+    { "keyword": "机场推荐", "topic": "机场推荐", "intent": "commercial", "targetUrl": "/airports/", "priority": "P0", "stage": "decision" },
+    { "keyword": "机场排行榜", "topic": "机场推荐", "intent": "commercial", "targetUrl": "/airports/paihang/", "priority": "P0", "stage": "decision" },
+    { "keyword": "性价比机场", "topic": "机场推荐", "intent": "commercial", "targetUrl": "/airports/xingjiabi/", "priority": "P0", "stage": "decision" },
+    { "keyword": "稳定机场", "topic": "机场推荐", "intent": "commercial", "targetUrl": "/airports/wending/", "priority": "P0", "stage": "decision" },
+    { "keyword": "专线机场", "topic": "机场推荐", "intent": "commercial", "targetUrl": "/airports/zhuanxian/", "priority": "P1", "stage": "decision" },
+    { "keyword": "科学上网", "topic": "网络百科", "intent": "informational", "targetUrl": "/wiki/", "priority": "P0", "stage": "awareness" }
+  ]
+}

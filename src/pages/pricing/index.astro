@@ -1,0 +1,146 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import PillarBodySection from '../../components/PillarBodySection.astro';
+import { getAllActivePlans } from '../../data/brands';
+import { getCostPerGb, getMonthlyEquivalent, formatTrafficPeriod } from '../../utils/pricing';
+import { PROMOTION_LINKS } from '../../config/promotion';
+import { SITE } from '../../config/site';
+
+const monthlyPlans = getAllActivePlans(false).filter((p) => p.billingCycle === 'monthly').sort((a, b) => a.priceCny - b.priceCny);
+const annualPlans = getAllActivePlans(false).filter((p) => p.billingCycle === 'annual').sort((a, b) => a.priceCny - b.priceCny);
+const onetimePlans = getAllActivePlans(false).filter((p) => p.billingCycle === 'onetime').sort((a, b) => a.priceCny - b.priceCny);
+
+const pillar = await getEntry('pillars', 'pricing');
+if (!pillar) throw new Error('Missing src/content/pillars/pricing.md');
+const { Content, headings } = await render(pillar);
+
+const canonicalUrl = `${SITE.domain}/pricing/`;
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE.domain },
+      { '@type': 'ListItem', position: 2, name: '价格与对比', item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: pillar.data.h1 ?? pillar.data.title,
+    description: pillar.data.description,
+    datePublished: pillar.data.publishedAt,
+    dateModified: pillar.data.updatedAt,
+    mainEntityOfPage: canonicalUrl,
+  },
+];
+if (pillar.data.faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: pillar.data.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={pillar.data.title}
+  description={pillar.data.description}
+  ogType="article"
+  publishedAt={pillar.data.publishedAt}
+  updatedAt={pillar.data.updatedAt}
+  schemas={schemas}
+  showReadingProgress={true}
+>
+  <div class="container">
+    <Breadcrumb items={[{ name: '价格与对比', href: '/pricing/' }]} />
+
+    <header class="page-head">
+      <span class="badge badge-primary">Pricing Intelligence · 统一数据底座实时核算</span>
+      <h1>{pillar.data.h1 ?? pillar.data.title}</h1>
+      <p class="lead">
+        不同计费周期的成本逻辑完全不同：年付折算月价不可按月单独购买；一次性流量包不存在月度清零。点击下方分类进入对应周期的完整排行榜。
+      </p>
+      <div class="pricing-tabs">
+        <a href="/pricing/monthly/" class="btn btn-primary">月付套餐排行 ({monthlyPlans.length})</a>
+        <a href="/pricing/annual/" class="btn btn-secondary">年付套餐排行 ({annualPlans.length})</a>
+        <a href="/pricing/onetime/" class="btn btn-secondary">一次性不限时 ({onetimePlans.length})</a>
+        <a href="/tools/" class="btn btn-secondary">打开预算匹配器</a>
+      </div>
+    </header>
+
+    <section class="grid-3" style="margin:1.5rem 0;">
+      <div class="card">
+        <h3>月付（灵活性优先）</h3>
+        <p style="font-size:0.9rem; color:var(--text-secondary);">适合首次试用新机场或短期出差，试错成本最低。入门价集中在 ¥15–¥27/月。</p>
+        <a href="/pricing/monthly/">查看全部 {monthlyPlans.length} 档月付 →</a>
+      </div>
+      <div class="card">
+        <h3>年付（长期性价比优先）</h3>
+        <p style="font-size:0.9rem; color:var(--text-secondary);">需一次性支付全年费用，折合月价通常在 ¥6.5–¥11.5/月，注意区分每月重置与全年总量。</p>
+        <a href="/pricing/annual/">查看全部 {annualPlans.length} 档年付 →</a>
+      </div>
+      <div class="card">
+        <h3>一次性不限时（备用/低频优先）</h3>
+        <p style="font-size:0.9rem; color:var(--text-secondary);">流量不过期，适合轻度查询或作为主力之外的备用线路。“永久”仅指流量有效期条款。</p>
+        <a href="/pricing/onetime/">查看全部 {onetimePlans.length} 档一次性 →</a>
+      </div>
+    </section>
+
+    <section style="margin:2rem 0;">
+      <h2>精选代表套餐速览（含第一主推光速云及重点品牌）</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>品牌</th><th>套餐名称</th><th>计费周期</th><th>实付价格</th><th>折算月价</th><th>流量 / 周期</th><th>每GB成本</th><th>操作</th></tr>
+          </thead>
+          <tbody class="mono">
+            {[...annualPlans.slice(0, 5), ...monthlyPlans.slice(0, 5), ...onetimePlans.slice(0, 4)].map((p) => {
+              const eq = getMonthlyEquivalent(p);
+              const perGb = getCostPerGb(p);
+              const promo = PROMOTION_LINKS[p.brandId];
+              return (
+                <tr>
+                  <td style="font-family:var(--font-sans); font-weight:700;"><a href={`/brands/${p.brandSlug}/`}>{p.brandName}</a></td>
+                  <td style="font-family:var(--font-sans);">{p.name}</td>
+                  <td style="font-family:var(--font-sans);">{p.billingCycle === 'monthly' ? '月付' : p.billingCycle === 'annual' ? '年付' : '一次性'}</td>
+                  <td>¥{p.priceCny}</td>
+                  <td>{eq !== null ? `¥${eq}/月` : '—'}</td>
+                  <td>{p.trafficGb ?? '—'} GB ({formatTrafficPeriod(p.trafficPeriod)})</td>
+                  <td>{perGb !== null ? `¥${perGb}` : '—'}</td>
+                  <td style="font-family:var(--font-sans);">
+                    {promo && <a href={promo.url} target="_blank" rel="nofollow sponsored noopener">注册</a>}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <PillarBodySection
+      answerFirst={pillar.data.answerFirst}
+      headings={headings}
+      faqs={pillar.data.faqs}
+      relatedLinks={pillar.data.relatedLinks}
+      evidenceTier={pillar.data.evidenceTier}
+      updatedAt={pillar.data.updatedAt}
+      verifiedAt={pillar.data.verifiedAt}
+    >
+      <Content />
+    </PillarBodySection>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head h1 { margin: 0.5rem 0 0.6rem; font-size: 2rem; }
+  .lead { color: var(--text-secondary); max-width: 78ch; }
+  .pricing-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+</style>

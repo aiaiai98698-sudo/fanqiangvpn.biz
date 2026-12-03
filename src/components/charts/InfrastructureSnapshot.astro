@@ -1,0 +1,93 @@
+---
+import type { Brand } from '../../data/types';
+
+interface Props {
+  brand: Brand;
+}
+
+const { brand } = Astro.props;
+
+const clientModeText = {
+  both: '自研客户端 + 第三方订阅双支持',
+  proprietary_only: '仅专属客户端（登录即用，无第三方订阅）',
+  third_party_only: '第三方通用客户端订阅（Clash / Shadowrocket等）',
+  unknown: '客户端政策待核实',
+}[brand.clientMode];
+---
+
+<section class="obs-panel" aria-label={`${brand.name} 基础设施技术概览`}>
+  <div class="obs-header">
+    <div>
+      <span class="obs-eyebrow">INFRASTRUCTURE SERVICE SNAPSHOT</span>
+      <h3>{brand.name} · 核心技术参数快照</h3>
+    </div>
+    <span class="obs-badge" style={`border-color:${brand.accentColor};`}>#{String(brand.commercialOrder).padStart(2, '0')} · {brand.status.toUpperCase()}</span>
+  </div>
+
+  <div class="snap-grid">
+    <div class="snap-item">
+      <small>资料记载运营年份</small>
+      <strong class="mono">{brand.foundedYear ? `${brand.foundedYear} 年` : '待核实'}</strong>
+    </div>
+    <div class="snap-item">
+      <small>传输协议</small>
+      <strong>{brand.protocols.join(' / ')}</strong>
+    </div>
+    <div class="snap-item">
+      <small>线路架构</small>
+      <strong>{brand.lineTypes.join(' · ')}</strong>
+    </div>
+    <div class="snap-item">
+      <small>客户端模式</small>
+      <strong>{clientModeText}</strong>
+    </div>
+    <div class="snap-item">
+      <small>设备连接限制</small>
+      <strong>{brand.deviceLimit}</strong>
+    </div>
+    <div class="snap-item">
+      <small>节点地区覆盖</small>
+      <strong>{brand.regionsSummary}</strong>
+    </div>
+  </div>
+</section>
+
+<style>
+  .obs-panel {
+    background: var(--obs-bg);
+    border: 1px solid var(--obs-border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.4rem;
+    color: var(--obs-text);
+    margin: 1.25rem 0;
+  }
+  .obs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--obs-border);
+  }
+  .obs-eyebrow { display: block; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--obs-muted); }
+  .obs-header h3 { margin: 0.2rem 0 0; font-size: 1.05rem; color: #fff; }
+  .obs-badge { font-family: var(--font-mono); font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--obs-surface); border: 1px solid var(--obs-border); }
+  .snap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 1rem;
+  }
+  .snap-item {
+    background: var(--obs-surface);
+    border: 1px solid var(--obs-border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+  }
+  .snap-item small { display: block; font-size: 0.74rem; color: var(--obs-muted); margin-bottom: 0.25rem; }
+  .snap-item strong { font-size: 0.88rem; color: #fff; line-height: 1.45; }
+  @media (max-width: 760px) {
+    .snap-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,20 @@
+keyword,topic,intent,target_url,priority,stage,volume_status
+翻墙VPN,VPN指南,informational_commercial,/vpn/,P0,awareness,待验证
+VPN推荐,VPN指南,commercial,/vpn/vpn-tuijian/,P0,consideration,待验证
+VPN与机场区别,VPN指南,informational,/vpn/vpn-vs-jichang/,P0,awareness,待验证
+免费VPN,VPN指南,informational_commercial,/vpn/mianfei-vpn/,P0,awareness,待验证
+机场推荐,机场推荐,commercial,/airports/,P0,decision,待验证
+机场排行榜,机场推荐,commercial,/airports/paihang/,P0,decision,待验证
+性价比机场,机场推荐,commercial,/airports/xingjiabi/,P0,decision,待验证
+光速云评测,深度评测,commercial,/reviews/guangsuyun/,P0,decision,待验证
+暮光加速评测,深度评测,commercial,/reviews/muguang/,P0,decision,待验证
+飞猫云评测,深度评测,commercial,/reviews/feimaoyun/,P0,decision,待验证
+微风网络评测,深度评测,commercial,/reviews/weifeng/,P0,decision,待验证
+大佬云评测,深度评测,commercial,/reviews/dalaoyun/,P0,decision,待验证
+星岛梦评测,深度评测,commercial,/reviews/xingdaomeng/,P0,decision,待验证
+月付机场,价格与对比,commercial,/pricing/monthly/,P0,decision,待验证
+年付机场,价格与对比,commercial,/pricing/annual/,P0,decision,待验证
+不限时机场,价格与对比,commercial,/pricing/onetime/,P0,decision,待验证
+Clash Verge Rev,客户端中心,informational,/clients/clash-verge-rev/,P0,usage,待验证
+IEPL专线,网络百科,informational,/wiki/iepl-vs-iplc/,P1,awareness,待验证
+订阅更新失败,网络诊断,troubleshooting,/diagnostics/subscription-failed/,P1,usage,待验证

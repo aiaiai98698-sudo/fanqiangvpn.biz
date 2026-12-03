@@ -1,0 +1,113 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import PillarBodySection from '../../components/PillarBodySection.astro';
+import { ACTIVE_BRANDS } from '../../data/brands';
+import { SITE } from '../../config/site';
+
+const airportArticles = await getCollection('guides', ({ data }) => !data.draft && data.category === 'airports');
+const featured = ACTIVE_BRANDS.slice(0, 6);
+const pillar = await getEntry('pillars', 'airports');
+if (!pillar) throw new Error('Missing src/content/pillars/airports.md');
+const { Content, headings } = await render(pillar);
+
+const canonicalUrl = `${SITE.domain}/airports/`;
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE.domain },
+      { '@type': 'ListItem', position: 2, name: '机场推荐', item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: pillar.data.h1 ?? pillar.data.title,
+    description: pillar.data.description,
+    datePublished: pillar.data.publishedAt,
+    dateModified: pillar.data.updatedAt,
+    mainEntityOfPage: canonicalUrl,
+  },
+];
+if (pillar.data.faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: pillar.data.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={pillar.data.title}
+  description={pillar.data.description}
+  ogType="article"
+  publishedAt={pillar.data.publishedAt}
+  updatedAt={pillar.data.updatedAt}
+  schemas={schemas}
+  showReadingProgress={true}
+>
+  <div class="container">
+    <Breadcrumb items={[{ name: '机场推荐', href: '/airports/' }]} />
+    <header class="page-head">
+      <span class="badge badge-ok">Decision Center · 消费决策总入口</span>
+      <h1>{pillar.data.h1 ?? pillar.data.title}</h1>
+      <p class="lead">
+        拒绝“无条件第一名”的营销榜单。本站将商业展示顺序、历史测速记录（非晚高峰用户提供）与客观套餐成本拆开呈现，帮助你根据预算、流量周期、客户端习惯与 AI/流媒体需求匹配合适方案。
+      </p>
+    </header>
+
+    <section style="margin-bottom:2.25rem;">
+      <h2>重点商业推荐品牌（前 6 名）</h2>
+      <div class="grid-3">
+        {featured.map((b) => <BrandCard brand={b} />)}
+      </div>
+    </section>
+
+    <section style="margin-bottom:2rem;">
+      <h2>场景与专题决策指南</h2>
+      <div class="grid-2">
+        {airportArticles.map((art) => {
+          const slug = art.id.replace(/^airports\//, '');
+          return (
+            <a href={`/airports/${slug}/`} class="card article-card">
+              <span class="badge">{art.data.primaryKeyword}</span>
+              <h3>{art.data.h1 ?? art.data.title}</h3>
+              <p>{art.data.description}</p>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <PillarBodySection
+      answerFirst={pillar.data.answerFirst}
+      headings={headings}
+      faqs={pillar.data.faqs}
+      relatedLinks={pillar.data.relatedLinks}
+      evidenceTier={pillar.data.evidenceTier}
+      updatedAt={pillar.data.updatedAt}
+      verifiedAt={pillar.data.verifiedAt}
+    >
+      <Content />
+    </PillarBodySection>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head { margin-bottom: 1.5rem; }
+  .page-head h1 { margin: 0.5rem 0 0.6rem; font-size: 2rem; }
+  .lead { color: var(--text-secondary); max-width: 78ch; }
+  .article-card { text-decoration: none !important; transition: border-color 0.15s ease; }
+  .article-card:hover { border-color: var(--accent-primary); }
+  .article-card h3 { margin: 0.55rem 0 0.4rem; color: var(--text-primary); font-size: 1.12rem; }
+  .article-card p { margin: 0; color: var(--text-secondary); font-size: 0.88rem; }
+</style>

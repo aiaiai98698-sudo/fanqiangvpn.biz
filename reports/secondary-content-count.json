@@ -1,0 +1,123 @@
+{
+  "checkedAt": "2026-12-03T05:54:36.840Z",
+  "allPassed": true,
+  "results": [
+    {
+      "id": "vpn-tuijian",
+      "pillar": "/vpn/",
+      "route": "/vpn/vpn-tuijian/",
+      "effectiveHan": 10030,
+      "minChars": 10000,
+      "deficit": 0,
+      "passed": true
+    },
+    {
+      "id": "vpn-vs-jichang",
+      "pillar": "/vpn/",
+      "route": "/vpn/vpn-vs-jichang/",
+      "effectiveHan": 10039,
+      "minChars": 10000,
+      "deficit": 0,
+      "passed": true
+    },
+    {
+      "id": "mianfei-vpn",
+      "pillar": "/vpn/",
+      "route": "/vpn/mianfei-vpn/",
+      "effectiveHan": 10019,
+      "minChars": 10000,
+      "deficit": 0,
+      "passed": true
+    },
+    {
+      "id": "xingjiabi",
+      "pillar": "/airports/",
+      "route": "/airports/xingjiabi/",
+      "effectiveHan": 10005,
+      "minChars": 10000,
+      "deficit": 0,
+      "passed": true
+    },
+    {
+      "id": "ai-unlock",
+      "pillar": "/airports/",
+      "route": "/airports/ai-unlock/",
+      "effectiveHan": 10030,
+      "minChars": 10000,
+      "deficit": 0,
+      "passed": true
+    },
+    {
+      "id": "pricing-monthly",
+      "pillar": "/pricing/",
+      "route": "/pricing/monthly/",
+      "effectiveHan": 10036,
+      "minChars": 10000,
+      "deficit": 0,
+      "passed": true
+    },
+    {
+      "id": "pricing-annual",
+      "pillar": "/pricing/",
+      "route": "/pricing/annual/",
+      "effectiveHan": 10013,
+      "minChars": 10000,
+      "deficit": 0,
+      "passed": true
+    },
+    {
+      "id": "pricing-onetime",
+      "pillar": "/pricing/",
+      "route": "/pricing/onetime/",
+      "effectiveHan": 10020,
+      "minChars": 10000,
+      "deficit": 0,
+      "passed": true
+    },
+    {
+      "id": "iepl-vs-iplc",
+      "pillar": "/wiki/",
+      "route": "/wiki/iepl-vs-iplc/",
+      "effectiveHan": 10001,
+      "minChars": 10000,
+      "deficit": 0,
+      "passed": true
+    },
+    {
+      "id": "vless-vs-trojan",
+      "pillar": "/wiki/",
+      "route": "/wiki/vless-vs-trojan/",
+      "effectiveHan": 10020,
+      "minChars": 10000,
+      "deficit": 0,
+      "passed": true
+    },
+    {
+      "id": "network-metrics",
+      "pillar": "/wiki/",
+      "route": "/wiki/network-metrics/",
+      "effectiveHan": 10040,
+      "minChars": 10000,
+      "deficit": 0,
+      "passed": true
+    },
+    {
+      "id": "subscription-failed",
+      "pillar": "/diagnostics/",
+      "route": "/diagnostics/subscription-failed/",
+      "effectiveHan": 10034,
+      "minChars": 10000,
+      "deficit": 0,
+      "passed": true
+    },
+    {
+      "id": "ai-region-block",
+      "pillar": "/diagnostics/",
+      "route": "/diagnostics/ai-region-block/",
+      "effectiveHan": 10004,
+      "minChars": 10000,
+      "deficit": 0,
+      "passed": true
+    }
+  ]
+}

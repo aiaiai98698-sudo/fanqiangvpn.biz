@@ -1,0 +1,57 @@
+{
+  "updatedAt": "2026-12-03T13:49:15+08:00",
+  "primaryBrand": "guangsuyun",
+  "promoCode": "AMM",
+  "clusters": [
+    {
+      "clusterId": "vpn-core",
+      "pillar": "/vpn/",
+      "children": ["/vpn/vpn-tuijian/", "/vpn/mianfei-vpn/", "/vpn/vpn-vs-jichang/", "/vpn/openwrt-soft-router/"]
+    },
+    {
+      "clusterId": "airports-decision",
+      "pillar": "/airports/",
+      "children": ["/airports/xingjiabi/", "/airports/ai-unlock/"]
+    },
+    {
+      "clusterId": "brand-reviews",
+      "pillar": "/reviews/",
+      "children": [
+        "/reviews/guangsuyun/",
+        "/reviews/muguang/",
+        "/reviews/feimaoyun/",
+        "/reviews/weifeng/",
+        "/reviews/dalaoyun/",
+        "/reviews/xingdaomeng/",
+        "/reviews/weituyun/",
+        "/reviews/yinxingren/",
+        "/reviews/u1s1/"
+      ]
+    },
+    {
+      "clusterId": "brand-compare",
+      "pillar": "/compare/",
+      "children": [
+        "/compare/guangsuyun-vs-muguang/",
+        "/compare/guangsuyun-vs-feimaoyun/",
+        "/compare/guangsuyun-vs-weituyun/",
+        "/compare/guangsuyun-vs-yinxingren/"
+      ]
+    },
+    {
+      "clusterId": "pricing-decision",
+      "pillar": "/pricing/",
+      "children": ["/pricing/monthly/", "/pricing/annual/", "/pricing/onetime/", "/tools/"]
+    },
+    {
+      "clusterId": "wiki-knowledge",
+      "pillar": "/wiki/",
+      "children": ["/wiki/iepl-vs-iplc/", "/wiki/vless-vs-trojan/", "/wiki/network-metrics/", "/wiki/clash-verge-rev-vs-flclash/"]
+    },
+    {
+      "clusterId": "diagnostics-support",
+      "pillar": "/diagnostics/",
+      "children": ["/diagnostics/subscription-failed/", "/diagnostics/ai-region-block/", "/diagnostics/dns-leak-and-fake-ip/"]
+    }
+  ]
+}

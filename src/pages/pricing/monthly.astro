@@ -1,0 +1,77 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ArticleTOC from '../../components/ArticleTOC.astro';
+import FAQ from '../../components/FAQ.astro';
+import RelatedContent from '../../components/RelatedContent.astro';
+import DataStatus from '../../components/DataStatus.astro';
+import { getAllActivePlans } from '../../data/brands';
+import { getCostPerGb, formatTrafficPeriod } from '../../utils/pricing';
+import { PROMOTION_LINKS } from '../../config/promotion';
+
+const plans = getAllActivePlans(false)
+  .filter((p) => p.billingCycle === 'monthly')
+  .sort((a, b) => a.priceCny - b.priceCny);
+
+const entry = await getEntry('pillars', 'pricing-monthly');
+const rendered = entry ? await render(entry) : null;
+const Content = rendered?.Content;
+const headings = rendered?.headings ?? [];
+---
+
+<BaseLayout
+  title="月付机场套餐价格排行榜 — 2026在售月付方案与每GB成本"
+  description="按月付实付价格客观排序，排除历史档案与定制套餐，展示全部在售月付机场套餐的流量额度与理论每GB成本。"
+>
+  <div class="container">
+    <Breadcrumb items={[
+      { name: '价格与对比', href: '/pricing/' },
+      { name: '月付套餐排行', href: '/pricing/monthly/' },
+    ]} />
+    <h1>月付机场套餐价格排行榜</h1>
+    <p style="color:var(--text-secondary);">共收录 {plans.length} 档当前在售共享月付套餐（已排除历史归档及 500–680 元独立定制套餐）。</p>
+    <div class="table-wrap" style="margin-top:1.25rem;">
+      <table class="data-table">
+        <thead><tr><th>品牌</th><th>套餐名称</th><th>月付价格</th><th>每月流量</th><th>理论每GB成本</th><th>备注</th><th>注册</th></tr></thead>
+        <tbody class="mono">
+          {plans.map((p) => {
+            const perGb = getCostPerGb(p);
+            const promo = PROMOTION_LINKS[p.brandId];
+            return (
+              <tr>
+                <td style="font-family:var(--font-sans); font-weight:700;"><a href={`/brands/${p.brandSlug}/`}>{p.brandName}</a></td>
+                <td style="font-family:var(--font-sans);">{p.name}</td>
+                <td>¥{p.priceCny}/月</td>
+                <td>{p.trafficGb ?? '—'} GB ({formatTrafficPeriod(p.trafficPeriod)})</td>
+                <td>{perGb !== null ? `¥${perGb}` : '—'}</td>
+                <td style="font-family:var(--font-sans); font-size:0.84rem; color:var(--text-secondary);">{p.notes ?? '—'}</td>
+                <td style="font-family:var(--font-sans);">{promo && <a href={promo.url} target="_blank" rel="nofollow sponsored noopener">官网</a>}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    {entry && Content && (
+      <section style="margin-top:2.5rem;">
+        <DataStatus
+          tier={entry.data.evidenceTier}
+          updatedAt={entry.data.updatedAt}
+          verifiedAt={entry.data.verifiedAt}
+        />
+        <div class="answer-first" style="margin-top:1rem; padding:1rem 1.25rem; border-left:3px solid var(--accent); background:var(--bg-soft); border-radius:6px;">
+          <p style="margin:0; color:var(--text-primary);">{entry.data.answerFirst}</p>
+        </div>
+        <div class="article-grid" style="margin-top:1.75rem;">
+          <div class="prose" data-topic-content>
+            <Content />
+          </div>
+          <ArticleTOC headings={headings} />
+        </div>
+        {entry.data.faqs.length > 0 && <FAQ items={entry.data.faqs} />}
+        {entry.data.relatedLinks.length > 0 && <RelatedContent links={entry.data.relatedLinks} />}
+      </section>
+    )}
+  </div>
+</BaseLayout>

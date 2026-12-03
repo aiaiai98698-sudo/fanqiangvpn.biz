@@ -1,0 +1,180 @@
+---
+import type { PerformanceRecord } from '../../data/types';
+
+interface Props {
+  brandName: string;
+  accentColor: string;
+  performance?: PerformanceRecord;
+}
+
+const { brandName, accentColor, performance } = Astro.props;
+const maxMbps = performance
+  ? Math.max(100, ...performance.samples.map((s) => s.downloadMbps ?? 0))
+  : 600;
+
+function getLatClass(ms: number | null): string {
+  if (ms === null) return 'neutral';
+  if (ms > 120) return 'slow';
+  if (ms > 60) return 'warn';
+  return 'ok';
+}
+---
+
+<section class="obs-panel" aria-label={`${brandName} 网络性能记录`}>
+  <div class="obs-header">
+    <div>
+      <span class="obs-eyebrow">PERFORMANCE MONITORING REPORT</span>
+      <h3>{brandName} · 历史测速与延迟记录</h3>
+    </div>
+    <span class="obs-badge">
+      <span class="dot" style={`background:${performance ? '#F59E0B' : '#64748B'};`}></span>
+      {performance ? `USER PROVIDED · ${performance.recordDate} (${performance.periodLabel})` : 'NOT TESTED'}
+    </span>
+  </div>
+
+  {performance && performance.samples.length > 0 ? (
+    <div class="obs-bars">
+      {performance.samples.map((s) => {
+        const pct = s.downloadMbps !== null ? Math.min(100, Math.round((s.downloadMbps / maxMbps) * 100)) : 0;
+        const latClass = getLatClass(s.latencyMs);
+        return (
+          <div class="obs-row">
+            <div class="obs-row-top">
+              <span class="obs-region">
+                <span class:list={['status-led', latClass]}></span>
+                {s.region}
+              </span>
+              <span class="obs-metrics mono">
+                <span>延迟: <strong>{s.latencyMs !== null ? `${s.latencyMs}ms` : '未测试'}</strong></span>
+                <span>下载: <strong>{s.downloadMbps !== null ? `${s.downloadMbps} Mbps` : '未测试'}</strong></span>
+              </span>
+            </div>
+            <div class="obs-track" role="progressbar" aria-valuenow={s.downloadMbps ?? 0} aria-valuemax={maxMbps}>
+              <div class="obs-fill" style={`width:${pct}%; background:${accentColor};`}></div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  ) : (
+    <div class="obs-empty">
+      当前档案未提供逐地区测速记录（Not Tested / Missing Data），本站不生成虚构测速数值。
+    </div>
+  )}
+
+  <div class="obs-footer">
+    <span>{performance ? performance.note : '来源边界：缺少原始测速数据。'}</span>
+    <span class="obs-watermark">FanQiang VPN</span>
+  </div>
+</section>
+
+<style>
+  .obs-panel {
+    background: var(--obs-bg);
+    background-image: linear-gradient(var(--obs-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--obs-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border: 1px solid var(--obs-border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.4rem;
+    color: var(--obs-text);
+    margin: 1.5rem 0;
+  }
+  .obs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--obs-border);
+  }
+  .obs-eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--obs-muted);
+  }
+  .obs-header h3 {
+    margin: 0.2rem 0 0;
+    font-size: 1.05rem;
+    color: #fff;
+  }
+  .obs-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: var(--obs-surface);
+    border: 1px solid var(--obs-border);
+    color: var(--obs-text);
+  }
+  .obs-badge .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .obs-bars {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1rem 0;
+  }
+  .obs-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.88rem;
+  }
+  .obs-region {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 600;
+  }
+  .status-led { width: 8px; height: 8px; border-radius: 50%; }
+  .status-led.ok { background: var(--status-ok); }
+  .status-led.warn { background: var(--status-warn); }
+  .status-led.slow { background: #38bdf8; }
+  .status-led.neutral { background: var(--status-neutral); }
+  .obs-metrics {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: var(--obs-muted);
+  }
+  .obs-metrics strong { color: #fff; }
+  .obs-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .obs-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .obs-empty {
+    padding: 1.5rem 0;
+    color: var(--obs-muted);
+    font-size: 0.9rem;
+  }
+  .obs-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--obs-border);
+    font-size: 0.76rem;
+    color: var(--obs-muted);
+  }
+  .obs-watermark {
+    font-family: var(--font-mono);
+    opacity: 0.35;
+    font-weight: 700;
+    color: #fff;
+  }
+</style>

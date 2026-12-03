@@ -1,0 +1,16 @@
+{
+  "tasks": [
+    { "id": "P00-init", "phase": "Phase 00", "status": "passed", "artifacts": ["package.json", "astro.config.mjs", "docs/MASTER-PLAN.md", "references/"] },
+    { "id": "P01-keywords", "phase": "Phase 01", "status": "in_progress", "artifacts": ["research/keywords/", "research/geo/", "research/serp/"] },
+    { "id": "P02-data-base", "phase": "Phase 02", "status": "pending", "artifacts": ["src/data/", "src/config/promotion.ts", "src/content.config.ts"] },
+    { "id": "P03-design-home", "phase": "Phase 03", "status": "pending", "artifacts": ["src/styles/", "src/layouts/", "src/components/", "src/pages/index.astro"] },
+    { "id": "P04-pillars", "phase": "Phase 04", "status": "pending", "artifacts": ["src/content/guides/"] },
+    { "id": "P05-brands-reviews", "phase": "Phase 05", "status": "pending", "artifacts": ["src/pages/brands/", "src/content/reviews/"] },
+    { "id": "P06-clients-wiki", "phase": "Phase 06", "status": "pending", "artifacts": ["src/pages/clients/", "src/content/wiki/", "src/content/diagnostics/"] },
+    { "id": "P07-charts", "phase": "Phase 07", "status": "pending", "artifacts": ["src/components/charts/"] },
+    { "id": "P08-tools", "phase": "Phase 08", "status": "pending", "artifacts": ["src/pages/tools/", "src/utils/pricing.ts"] },
+    { "id": "P09-geo-links", "phase": "Phase 09", "status": "pending", "artifacts": ["src/data/entities/", "src/components/SEOHead.astro"] },
+    { "id": "P10-qa-deploy", "phase": "Phase 10", "status": "pending", "artifacts": ["scripts/", "tests/", "public/.htaccess", "reports/qa/"] },
+    { "id": "P11-ops", "phase": "Phase 11", "status": "pending", "artifacts": ["scripts/indexnow/", "docs/OPERATIONS.md"] }
+  ]
+}

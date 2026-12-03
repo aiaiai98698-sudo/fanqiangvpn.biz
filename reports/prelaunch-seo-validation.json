@@ -1,0 +1,725 @@
+{
+  "auditedAt": "2026-12-03T05:54:53.157Z",
+  "primaryDomain": "https://fanqiangvpn.biz",
+  "totalHtmlPages": 102,
+  "sitemapUrlsCount": 100,
+  "blockers": [],
+  "warnings": [],
+  "passed": true,
+  "pages": [
+    {
+      "route": "/404.html",
+      "canonical": "https://fanqiangvpn.biz/404/",
+      "noindex": true,
+      "inSitemap": false,
+      "issues": []
+    },
+    {
+      "route": "/about/",
+      "canonical": "https://fanqiangvpn.biz/about/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/airports/ai-unlock/",
+      "canonical": "https://fanqiangvpn.biz/airports/ai-unlock/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/airports/",
+      "canonical": "https://fanqiangvpn.biz/airports/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/airports/xingjiabi/",
+      "canonical": "https://fanqiangvpn.biz/airports/xingjiabi/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/bianyuanjiedian/",
+      "canonical": "https://fanqiangvpn.biz/brands/bianyuanjiedian/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/dalaoyun/",
+      "canonical": "https://fanqiangvpn.biz/brands/dalaoyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/ermaoyun/",
+      "canonical": "https://fanqiangvpn.biz/brands/ermaoyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/feimaoyun/",
+      "canonical": "https://fanqiangvpn.biz/brands/feimaoyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/firefly/",
+      "canonical": "https://fanqiangvpn.biz/brands/firefly/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/guangnianti/",
+      "canonical": "https://fanqiangvpn.biz/brands/guangnianti/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/guangsuyun/",
+      "canonical": "https://fanqiangvpn.biz/brands/guangsuyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/huanqiuti/",
+      "canonical": "https://fanqiangvpn.biz/brands/huanqiuti/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/",
+      "canonical": "https://fanqiangvpn.biz/brands/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/jilianyun/",
+      "canonical": "https://fanqiangvpn.biz/brands/jilianyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/kexinyun/",
+      "canonical": "https://fanqiangvpn.biz/brands/kexinyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/kuaili/",
+      "canonical": "https://fanqiangvpn.biz/brands/kuaili/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/langwang/",
+      "canonical": "https://fanqiangvpn.biz/brands/langwang/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/lingdongyun/",
+      "canonical": "https://fanqiangvpn.biz/brands/lingdongyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/lingmao/",
+      "canonical": "https://fanqiangvpn.biz/brands/lingmao/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/liulianyun/",
+      "canonical": "https://fanqiangvpn.biz/brands/liulianyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/muguang/",
+      "canonical": "https://fanqiangvpn.biz/brands/muguang/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/quanqiuyun/",
+      "canonical": "https://fanqiangvpn.biz/brands/quanqiuyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/shandianshu/",
+      "canonical": "https://fanqiangvpn.biz/brands/shandianshu/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/shanyue/",
+      "canonical": "https://fanqiangvpn.biz/brands/shanyue/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/shenxing/",
+      "canonical": "https://fanqiangvpn.biz/brands/shenxing/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/sogoyun/",
+      "canonical": "https://fanqiangvpn.biz/brands/sogoyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/sujie/",
+      "canonical": "https://fanqiangvpn.biz/brands/sujie/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/tiziyun/",
+      "canonical": "https://fanqiangvpn.biz/brands/tiziyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/u1s1/",
+      "canonical": "https://fanqiangvpn.biz/brands/u1s1/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/weifeng/",
+      "canonical": "https://fanqiangvpn.biz/brands/weifeng/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/weituyun/",
+      "canonical": "https://fanqiangvpn.biz/brands/weituyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/wuyou/",
+      "canonical": "https://fanqiangvpn.biz/brands/wuyou/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/xiaoming/",
+      "canonical": "https://fanqiangvpn.biz/brands/xiaoming/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/xingdaomeng/",
+      "canonical": "https://fanqiangvpn.biz/brands/xingdaomeng/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/yifanyun/",
+      "canonical": "https://fanqiangvpn.biz/brands/yifanyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/yinxingren/",
+      "canonical": "https://fanqiangvpn.biz/brands/yinxingren/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/yunjiexian/",
+      "canonical": "https://fanqiangvpn.biz/brands/yunjiexian/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/brands/yuzhouyun/",
+      "canonical": "https://fanqiangvpn.biz/brands/yuzhouyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/clash-meta-for-android/",
+      "canonical": "https://fanqiangvpn.biz/clients/clash-meta-for-android/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/clash-mi/",
+      "canonical": "https://fanqiangvpn.biz/clients/clash-mi/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/clash-nyanpasu/",
+      "canonical": "https://fanqiangvpn.biz/clients/clash-nyanpasu/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/clash-verge-rev/",
+      "canonical": "https://fanqiangvpn.biz/clients/clash-verge-rev/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/flclash/",
+      "canonical": "https://fanqiangvpn.biz/clients/flclash/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/hiddify/",
+      "canonical": "https://fanqiangvpn.biz/clients/hiddify/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/homeproxy/",
+      "canonical": "https://fanqiangvpn.biz/clients/homeproxy/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/",
+      "canonical": "https://fanqiangvpn.biz/clients/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/karing/",
+      "canonical": "https://fanqiangvpn.biz/clients/karing/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/mihomo-party/",
+      "canonical": "https://fanqiangvpn.biz/clients/mihomo-party/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/nekobox/",
+      "canonical": "https://fanqiangvpn.biz/clients/nekobox/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/nikki/",
+      "canonical": "https://fanqiangvpn.biz/clients/nikki/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/oneclick/",
+      "canonical": "https://fanqiangvpn.biz/clients/oneclick/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/openclash/",
+      "canonical": "https://fanqiangvpn.biz/clients/openclash/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/passwall2/",
+      "canonical": "https://fanqiangvpn.biz/clients/passwall2/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/potatso/",
+      "canonical": "https://fanqiangvpn.biz/clients/potatso/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/quantumult-x/",
+      "canonical": "https://fanqiangvpn.biz/clients/quantumult-x/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/shadowrocket/",
+      "canonical": "https://fanqiangvpn.biz/clients/shadowrocket/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/sing-box/",
+      "canonical": "https://fanqiangvpn.biz/clients/sing-box/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/stash/",
+      "canonical": "https://fanqiangvpn.biz/clients/stash/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/streisand/",
+      "canonical": "https://fanqiangvpn.biz/clients/streisand/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/surge/",
+      "canonical": "https://fanqiangvpn.biz/clients/surge/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/v2raya/",
+      "canonical": "https://fanqiangvpn.biz/clients/v2raya/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/v2rayn/",
+      "canonical": "https://fanqiangvpn.biz/clients/v2rayn/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/clients/v2rayng/",
+      "canonical": "https://fanqiangvpn.biz/clients/v2rayng/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/compare/guangsuyun-vs-feimaoyun/",
+      "canonical": "https://fanqiangvpn.biz/compare/guangsuyun-vs-feimaoyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/compare/guangsuyun-vs-muguang/",
+      "canonical": "https://fanqiangvpn.biz/compare/guangsuyun-vs-muguang/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/compare/guangsuyun-vs-weituyun/",
+      "canonical": "https://fanqiangvpn.biz/compare/guangsuyun-vs-weituyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/compare/guangsuyun-vs-yinxingren/",
+      "canonical": "https://fanqiangvpn.biz/compare/guangsuyun-vs-yinxingren/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/compare/",
+      "canonical": "https://fanqiangvpn.biz/compare/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/diagnostics/ai-region-block/",
+      "canonical": "https://fanqiangvpn.biz/diagnostics/ai-region-block/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/diagnostics/dns-leak-and-fake-ip/",
+      "canonical": "https://fanqiangvpn.biz/diagnostics/dns-leak-and-fake-ip/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/diagnostics/",
+      "canonical": "https://fanqiangvpn.biz/diagnostics/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/diagnostics/subscription-failed/",
+      "canonical": "https://fanqiangvpn.biz/diagnostics/subscription-failed/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/",
+      "canonical": "https://fanqiangvpn.biz/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/methodology/",
+      "canonical": "https://fanqiangvpn.biz/methodology/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/pricing/annual/",
+      "canonical": "https://fanqiangvpn.biz/pricing/annual/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/pricing/",
+      "canonical": "https://fanqiangvpn.biz/pricing/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/pricing/monthly/",
+      "canonical": "https://fanqiangvpn.biz/pricing/monthly/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/pricing/onetime/",
+      "canonical": "https://fanqiangvpn.biz/pricing/onetime/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/reviews/dalaoyun/",
+      "canonical": "https://fanqiangvpn.biz/reviews/dalaoyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/reviews/feimaoyun/",
+      "canonical": "https://fanqiangvpn.biz/reviews/feimaoyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/reviews/guangsuyun/",
+      "canonical": "https://fanqiangvpn.biz/reviews/guangsuyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/reviews/",
+      "canonical": "https://fanqiangvpn.biz/reviews/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/reviews/muguang/",
+      "canonical": "https://fanqiangvpn.biz/reviews/muguang/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/reviews/u1s1/",
+      "canonical": "https://fanqiangvpn.biz/reviews/u1s1/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/reviews/weifeng/",
+      "canonical": "https://fanqiangvpn.biz/reviews/weifeng/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/reviews/weituyun/",
+      "canonical": "https://fanqiangvpn.biz/reviews/weituyun/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/reviews/xingdaomeng/",
+      "canonical": "https://fanqiangvpn.biz/reviews/xingdaomeng/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/reviews/yinxingren/",
+      "canonical": "https://fanqiangvpn.biz/reviews/yinxingren/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/search/",
+      "canonical": "https://fanqiangvpn.biz/search/",
+      "noindex": true,
+      "inSitemap": false,
+      "issues": []
+    },
+    {
+      "route": "/sitemap/",
+      "canonical": "https://fanqiangvpn.biz/sitemap/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/tools/",
+      "canonical": "https://fanqiangvpn.biz/tools/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/vpn/",
+      "canonical": "https://fanqiangvpn.biz/vpn/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/vpn/mianfei-vpn/",
+      "canonical": "https://fanqiangvpn.biz/vpn/mianfei-vpn/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/vpn/openwrt-soft-router/",
+      "canonical": "https://fanqiangvpn.biz/vpn/openwrt-soft-router/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/vpn/vpn-tuijian/",
+      "canonical": "https://fanqiangvpn.biz/vpn/vpn-tuijian/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/vpn/vpn-vs-jichang/",
+      "canonical": "https://fanqiangvpn.biz/vpn/vpn-vs-jichang/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/wiki/clash-verge-rev-vs-flclash/",
+      "canonical": "https://fanqiangvpn.biz/wiki/clash-verge-rev-vs-flclash/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/wiki/iepl-vs-iplc/",
+      "canonical": "https://fanqiangvpn.biz/wiki/iepl-vs-iplc/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/wiki/",
+      "canonical": "https://fanqiangvpn.biz/wiki/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/wiki/network-metrics/",
+      "canonical": "https://fanqiangvpn.biz/wiki/network-metrics/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    },
+    {
+      "route": "/wiki/vless-vs-trojan/",
+      "canonical": "https://fanqiangvpn.biz/wiki/vless-vs-trojan/",
+      "noindex": false,
+      "inSitemap": true,
+      "issues": []
+    }
+  ]
+}

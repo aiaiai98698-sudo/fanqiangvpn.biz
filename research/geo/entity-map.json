@@ -1,0 +1,13 @@
+{
+  "updatedAt": "2026-12-03",
+  "entities": [
+    { "id": "site:fanqiangvpn", "type": "Organization", "name": "翻墙VPN (FanQiang VPN)", "url": "https://fanqiangvpn.biz" },
+    { "id": "brand:guangsuyun", "type": "ServiceBrand", "name": "光速云", "url": "/brands/guangsuyun/" },
+    { "id": "protocol:vless", "type": "Protocol", "name": "VLESS", "url": "/wiki/vless-vs-trojan/" },
+    { "id": "network:iepl", "type": "NetworkLine", "name": "IEPL 专线", "url": "/wiki/iepl-vs-iplc/" },
+    { "id": "network:iplc", "type": "NetworkLine", "name": "IPLC 专线", "url": "/wiki/iepl-vs-iplc/" },
+    { "id": "client:clash-verge-rev", "type": "SoftwareApplication", "name": "Clash Verge Rev", "url": "/clients/clash-verge-rev/" },
+    { "id": "client:shadowrocket", "type": "SoftwareApplication", "name": "Shadowrocket", "url": "/clients/shadowrocket/" },
+    { "id": "client:v2rayn", "type": "SoftwareApplication", "name": "v2rayN", "url": "/clients/v2rayn/" }
+  ]
+}

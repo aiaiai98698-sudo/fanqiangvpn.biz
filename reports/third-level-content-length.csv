@@ -1,0 +1,12 @@
+id,type,route,effectiveHan,minChars,deficit,passed
+review-guangsuyun,brand_review,/reviews/guangsuyun/,10113,10000,0,true
+review-muguang,brand_review,/reviews/muguang/,10517,10000,0,true
+review-feimaoyun,brand_review,/reviews/feimaoyun/,10352,10000,0,true
+review-weifeng,brand_review,/reviews/weifeng/,10065,10000,0,true
+review-dalaoyun,brand_review,/reviews/dalaoyun/,10051,10000,0,true
+review-xingdaomeng,brand_review,/reviews/xingdaomeng/,10032,10000,0,true
+compare-guangsuyun-vs-muguang,brand_comparison,/compare/guangsuyun-vs-muguang/,10053,10000,0,true
+compare-guangsuyun-vs-feimaoyun,brand_comparison,/compare/guangsuyun-vs-feimaoyun/,10038,10000,0,true
+l3-openwrt-soft-router,long_tail_guide,/vpn/openwrt-soft-router/,10023,10000,0,true
+l3-clash-verge-rev-vs-flclash,long_tail_guide,/wiki/clash-verge-rev-vs-flclash/,10029,10000,0,true
+l3-dns-leak-and-fake-ip,long_tail_guide,/diagnostics/dns-leak-and-fake-ip/,10012,10000,0,true

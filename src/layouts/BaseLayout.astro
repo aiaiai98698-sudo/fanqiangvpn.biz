@@ -1,0 +1,72 @@
+---
+import SEOHead from '../components/SEOHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  publishedAt?: string;
+  updatedAt?: string;
+  schemas?: Record<string, unknown>[];
+  showReadingProgress?: boolean;
+}
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <SEOHead {...props} />
+  </head>
+  <body>
+    {props.showReadingProgress && <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>}
+    <Header />
+    <main id="main-content" data-pagefind-body={props.noindex ? undefined : true}>
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // Reading progress bar
+      const bar = document.getElementById('readingProgress');
+      if (bar) {
+        window.addEventListener('scroll', () => {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          bar.style.width = `${pct}%`;
+        }, { passive: true });
+      }
+      // Privacy-preserving conversion & interaction event hook (dispatches CustomEvent for optional analytics)
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement)?.closest('[data-track]');
+        if (!el) return;
+        const eventName = el.getAttribute('data-track');
+        window.dispatchEvent(new CustomEvent('fqv:track', {
+          detail: {
+            event: eventName,
+            brand: el.getAttribute('data-brand') || undefined,
+            placement: el.getAttribute('data-placement') || undefined,
+            path: window.location.pathname,
+          },
+        }));
+      });
+    </script>
+    <style>
+      .reading-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: var(--accent-primary);
+        z-index: 100;
+        transition: width 0.1s linear;
+      }
+    </style>
+  </body>
+</html>

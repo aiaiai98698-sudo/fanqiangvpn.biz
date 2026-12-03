@@ -1,0 +1,121 @@
+---
+import { SITE } from '../config/site';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <strong>{SITE.nameZh} ({SITE.nameEn})</strong>
+      <p class="footer-desc">
+        {SITE.tagline}专注于 VPN 基础科普、33 家机场品牌数据库、六大平台代理客户端百科与客观消费决策计算。
+      </p>
+      <p class="footer-disclosure">
+        <strong>商业披露与联系方式：</strong>{SITE.affiliateDisclosure}
+        本站唯一官方 TG 联系：{SITE.telegram}（不代表任何被推广机场官方客服，不作任何退款或绝对可用性承诺）。
+      </p>
+    </div>
+
+    <div>
+      <h4>知识中心</h4>
+      <ul>
+        <li><a href="/vpn/">VPN 指南总览</a></li>
+        <li><a href="/vpn/vpn-vs-jichang/">VPN 与机场区别</a></li>
+        <li><a href="/clients/">六大平台客户端中心</a></li>
+        <li><a href="/wiki/">网络技术与协议百科</a></li>
+        <li><a href="/diagnostics/">网络诊断与风险情报</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>研究与决策</h4>
+      <ul>
+        <li><a href="/airports/">机场推荐与选型指南</a></li>
+        <li><a href="/brands/">33家品牌数据库</a></li>
+        <li><a href="/reviews/guangsuyun/">光速云旗舰万字评测</a></li>
+        <li><a href="/pricing/">月付 / 年付 / 一次性价格</a></li>
+        <li><a href="/tools/">交互式消费决策工具</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>站点索引与透明</h4>
+      <ul>
+        <li><a href="/about/">关于我们与商业披露</a></li>
+        <li><a href="/methodology/">评测方法论与证据分级</a></li>
+        <li><a href="/search/">站内全文检索</a></li>
+        <li><a href="/sitemap/">HTML 网站地图</a></li>
+        <li><a href="/sitemap-index.xml">XML Sitemap</a></li>
+        <li><a href="/rss.xml">RSS 订阅</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 {SITE.nameEn} ({SITE.domain}) · Clear Network Observatory</span>
+    <span>所有数据标明来源与核实状态 · 历史档案不参与当前价格排行</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 4rem;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-subtle);
+    padding: 3rem 0 1.5rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .footer-brand strong {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+  }
+  .footer-desc {
+    margin: 0.6rem 0;
+  }
+  .footer-disclosure {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-sm);
+  }
+  .site-footer h4 {
+    margin: 0 0 0.75rem;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+  }
+  .site-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .site-footer li {
+    margin-bottom: 0.45rem;
+  }
+  .site-footer a {
+    color: var(--text-secondary);
+  }
+  .footer-bottom {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  @media (max-width: 900px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>

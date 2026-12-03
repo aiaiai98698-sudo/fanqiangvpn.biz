@@ -1,0 +1,16 @@
+{
+  "updatedAt": "2026-12-03T13:49:15+08:00",
+  "gates": {
+    "A_contentIntegrity": "pass",
+    "B_knowledgeAndIntent": "pass",
+    "C_internalLinksAndGraph": "pass",
+    "D_technicalAndCommercial": "pass"
+  },
+  "commands": [
+    "npm run test:all",
+    "node scripts/audit-pillar-content.mjs --strict",
+    "node scripts/audit-secondary-content.mjs --strict",
+    "node scripts/audit-third-level-content.mjs --strict",
+    "node scripts/audit-site-content-links.mjs --strict"
+  ]
+}

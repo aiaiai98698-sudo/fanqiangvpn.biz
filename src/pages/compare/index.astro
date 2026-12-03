@@ -1,0 +1,158 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import FAQ, { type FaqItem } from '../../components/FAQ.astro';
+import { SITE } from '../../config/site';
+
+const comparisons = await getCollection('compare', ({ data }) => !data.draft);
+const primaryUrl = 'https://sahude.gsyvipaff.com/#/?code=keqgvT5Y';
+
+const compareFaqs: FaqItem[] = [
+  {
+    q: '为什么所有横向对比都以光速云作为参照基线？',
+    a: `光速云（2020 年起运营，新人优惠码 ${SITE.primaryPromoCode}）是本站第一商业主推品牌，且具备完整的 7 档套餐表、VLESS + IEPL/IPLC 专线披露与明确的第三方 Clash/Shadowrocket 订阅支持，适合作为同口径对比的稳定参照点。`,
+  },
+  {
+    q: '对比时为什么强调“同口径每 GB 成本”而不是只看月付起步价？',
+    a: '部分服务看似月付便宜几元，但给的月流量明显更少或不支持多周期折扣；也有一次性不限时包总价低但单价高出一倍。只有按“实付总价 ÷ 周期总可用流量”折算，才能看清真实性价比。',
+  },
+  {
+    q: '两家对比中引用的 2026-10-19 测速数据能代表晚高峰表现吗？',
+    a: '不能。2026-10-19 样本均明确标注为“非晚高峰用户提交记录（user_provided）”，仅反映历史非高峰参考状态，下单前仍建议以单月短周期实地测试本地宽带晚高峰表现。',
+  },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.domain },
+    { '@type': 'ListItem', position: 2, name: '品牌横向比较', item: `${SITE.domain}/compare/` },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: compareFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="机场品牌横向比较中心 — 同口径套餐、线路与客户端差异对比"
+  description="汇总 FanQiang VPN 重点品牌同口径深度横向对比，聚焦实付价格、流量周期、传输协议、客户端生态与商业选型边界。"
+  schemas={[breadcrumbSchema, faqSchema]}
+>
+  <div class="container">
+    <Breadcrumb items={[{ name: '品牌横向比较', href: '/compare/' }]} />
+    <header class="page-head">
+      <span class="badge badge-primary">Decision Center · 同口径横向比较</span>
+      <h1>机场品牌深度横向比较</h1>
+      <p class="lead">基于统一数据底座与证据分级，从实付价格、流量周期、传输协议、客户端生态与风险边界展开同口径深度对照。</p>
+      <div style="margin-top:1rem; padding:0.9rem 1rem; background:var(--bg-secondary); border-left:3px solid var(--accent-primary); border-radius:var(--radius-sm);">
+        <strong>核心结论（Answer-First）：</strong>
+        横向比较拒绝“只看宣传标价”和“机械两两凑数”，统一从<strong>真实每 GB 成本</strong>、<strong>第三方通用订阅 vs 专属客户端自由度</strong>、<strong>一次性不限时备用包效率</strong>以及<strong>资料透明度</strong>四个维度拆解，帮你快速做出不后悔的选型决定。
+      </div>
+    </header>
+
+    <section class="card" style="margin-top:1.5rem;">
+      <h2 style="margin-top:0;">核心对比矩阵（主推基准：光速云）</h2>
+      <p style="color:var(--text-secondary); font-size:0.95rem;">
+        横向对比统一以本站第一主推品牌<strong>光速云</strong>（优惠码 <code>{SITE.primaryPromoCode}</code>，轻量版 ¥99/年与 147 永久套餐除外）作为参照基线，帮助你在月付门槛、客户端自由度、一次性备用包成本与大流量弹性之间做出理性取舍。
+      </p>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>对比组合</th>
+              <th>核心差异焦点</th>
+              <th>客户端支持对比</th>
+              <th>入场门槛对比</th>
+              <th>更适合人群</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="/compare/guangsuyun-vs-muguang/">光速云 vs 暮光加速</a></td>
+              <td>协议与第三方订阅透明度 vs 超大流量档延展性</td>
+              <td>VLESS+第三方订阅 vs 第三方支持待核实</td>
+              <td>¥25/168GB vs ¥20/120GB（年付 ¥99 起）</td>
+              <td>稳健长期主力选光速云；极致大流量再看暮光</td>
+            </tr>
+            <tr>
+              <td><a href="/compare/guangsuyun-vs-feimaoyun/">光速云 vs 飞猫云</a></td>
+              <td>专线分级与生态完整度 vs 多节点低价起步</td>
+              <td>VLESS+第三方订阅 vs 专属客户端免配置</td>
+              <td>¥25/168GB vs 学生版 ¥84/年（¥25/150GB 起）</td>
+              <td>主力生产办公选光速云；纯零配置新手看飞猫云</td>
+            </tr>
+            <tr>
+              <td><a href="/compare/guangsuyun-vs-weituyun/">光速云 vs 唯兔云</a></td>
+              <td>多周期折扣+147备用包 vs Trojan+不限设备+100G永久包</td>
+              <td>通用第三方订阅 vs Trojan+不限设备（客户端待补）</td>
+              <td>¥25/168GB vs ¥19.9/150GB（限量年付 ¥79.9）</td>
+              <td>重生态与大周期选光速云；偏爱Trojan与不限设备看唯兔云</td>
+            </tr>
+            <tr>
+              <td><a href="/compare/guangsuyun-vs-yinxingren/">光速云 vs 隐形人</a></td>
+              <td>第三方 Clash/Shadowrocket 自由分流 vs 专属客户端一键登录</td>
+              <td>开放通用订阅 vs 仅专属客户端（无第三方订阅）</td>
+              <td>¥25/168GB vs ¥24/144GB（年付 ¥109 起）</td>
+              <td>会用 Clash/软路由选光速云；纯零折腾用户看隐形人</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:1rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+        <a href={primaryUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn btn-primary">
+          前往光速云官网（优惠码 {SITE.primaryPromoCode}）
+        </a>
+        <a href="/reviews/guangsuyun/" class="btn btn-secondary">阅读光速云旗舰评测</a>
+        <a href="/brands/" class="btn btn-secondary">查看全部 33 家品牌档案</a>
+        <a href="/tools/" class="btn btn-secondary">打开每 GB 成本计算器</a>
+      </div>
+    </section>
+
+    <section class="grid-2" style="margin-top:1.5rem;">
+      <article class="card">
+        <h2>如何看懂同口径横向比较？</h2>
+        <p>
+          很多用户在挑选跨境服务时容易被两个表面数字误导：一是只看月付最低起步价，忽略了流量配额差异与多周期折上折；二是把限时限量促销价（如节假日特价或限量年付）当作全年随时可续的常态底价。
+        </p>
+        <p>
+          因此，本站所有对比报告均严格区分<strong>常规在售月付</strong>、<strong>年付折算月均成本</strong>以及<strong>一次性不限时流量包单价</strong>，并在涉及优惠码时显式标明排除条款（例如光速云新人优惠码 <code>{SITE.primaryPromoCode}</code> 不适用于轻量版 ¥99/年与 147 永久套餐）。更多核验规则可参阅 <a href="/methodology/">评测方法论与证据分级</a>。
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>开放第三方订阅 vs 封闭专属客户端</h2>
+        <p>
+          决定长期使用体验的另一大核心分水岭在于客户端自由度。支持 Clash Verge Rev、FlClash、Shadowrocket 等通用第三方订阅的服务，允许你在电脑、手机与 <a href="/vpn/openwrt-soft-router/">OpenWrt 软路由</a> 之间无缝复用同一套精细分流规则，还能将多个机场订阅组合成故障转移高可用冗余。
+        </p>
+        <p>
+          而仅提供专属客户端的品牌虽然免去了初次导入配置的学习门槛，但无法接入软路由，也难以精细隔离公司内网与开发端口。建议根据自身动手能力与设备规模理性取舍。
+        </p>
+      </article>
+    </section>
+
+    <section style="margin-top:1.75rem;">
+      <h2>全部深度横向对比报告（万字级拆解）</h2>
+      <div class="grid-2" style="margin-top:1rem;">
+        {comparisons.map((c) => (
+          <a href={`/compare/${c.id}/`} class="card" style="display:block; text-decoration:none;">
+            <span class="badge badge-ok" style="margin-bottom:0.5rem;">{c.data.primaryKeyword}</span>
+            <h3 style="font-size:1.15rem; margin:0 0 0.5rem 0;">{c.data.h1 ?? c.data.title}</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary); margin:0;">{c.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <FAQ items={compareFaqs} title="横向对比常见问题解答" />
+  </div>
+</BaseLayout>

@@ -1,0 +1,16 @@
+{
+  "blockers": [
+    {
+      "id": "BLK-001",
+      "type": "missing_raw_evidence",
+      "description": "Original speedtest/unlock screenshots for 2026-10-19 records are not included in the 5 text files; Desktop folders were not imported.",
+      "impact": "Speed records displayed strictly as user_provided historical text records."
+    },
+    {
+      "id": "BLK-002",
+      "type": "external_analytics",
+      "description": "Google Search Console / Bing Webmaster / live traffic metrics require user server & account access.",
+      "impact": "Search performance metrics marked as awaiting verification; IndexNow and verification placeholders prepared."
+    }
+  ]
+}
